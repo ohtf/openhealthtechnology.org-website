@@ -42,9 +42,17 @@ A charting and scoring component for the NHS National Paediatric Early Warning S
 
 [Project page and key facts](digital-pews.md) · [Demo](https://ohtf.github.io/digital-pews/demo) · [Source](https://github.com/ohtf/digital-pews)
 
+### SAFETY.md
+
+A repository-native convention for clinical safety documentation, with a specification, starter templates, crosswalks to NHS DCB0129 and DCB0160, and user-invoked agent skills. A root `SAFETY.md` puts the information reviewers, Clinical Safety Officers and tools need next to the code, issues and releases that affect patient safety. The specification is a draft.
+
+**Status:** Incubating.
+
+[Project page and key facts](safety-md.md) · [Specification](https://github.com/ohtf/SAFETY.md/blob/main/spec/specification.md) · [Source](https://github.com/ohtf/SAFETY.md)
+
 ## Candidate projects
 
-Public, open-source projects proposed or invited to join OHTF and going through onboarding: NHS Number for Rust, sct, GitEHR, anarchie, Green Book, Medical Markdown, SAFETY.md and Clinicians Who Code: The Opinionated Handbook.
+Public, open-source projects proposed or invited to join OHTF and going through onboarding: NHS Number for Rust, sct, GitEHR, anarchie, Green Book, Medical Markdown and Clinicians Who Code: The Opinionated Handbook.
 
 [See the candidate projects](candidates.md)
 

@@ -21,6 +21,8 @@ founders:
         page: projects/clincalc/
       - name: Digital PEWS
         page: projects/digital-pews/
+      - name: SAFETY.md
+        page: projects/safety-md/
       - name: Panic Button
         page: projects/panic-button/
   - name: Nadia Kuftinoff Baw

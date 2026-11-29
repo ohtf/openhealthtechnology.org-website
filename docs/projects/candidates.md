@@ -44,12 +44,6 @@ An early-stage specification, with reference parsers, for writing free-text clin
 
 [Documentation](https://pacharanero.github.io/medical-markdown/) · [Source](https://github.com/pacharanero/medical-markdown)
 
-### SAFETY.md
-
-A repository-native convention for clinical safety documentation. Like `README.md`, `LICENSE` and `SECURITY.md`, a root `SAFETY.md` puts the information reviewers, clinical safety officers and tools need where they will find it, next to the code, issues and releases that affect patient safety.
-
-[Source](https://github.com/pacharanero/SAFETY.md)
-
 ### Clinicians Who Code: The Opinionated Handbook
 
 A practical, opinionated guide for clinicians who want to build healthcare software safely, openly and quickly. Written by a clinician-developer, for clinician-developers.
