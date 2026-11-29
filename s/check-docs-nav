@@ -6,7 +6,8 @@
 # nav points at a page that does not exist. Zensical builds orphaned pages
 # without complaint, so this is the only thing that catches them.
 #
-# Dependency-free: nav entries are the only *.md paths in mkdocs.yml.
+# Dependency-free: a nav target is the *.md path that ends a line, after
+# "- " or "Title: ". A title can itself end in .md ("SAFETY.md: ...").
 
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -17,7 +18,8 @@ EXCEPTIONS=(
 
 status=0
 
-nav_pages=$(grep -oE '[A-Za-z0-9_./-]+\.md' mkdocs.yml | sort -u)
+nav_pages=$(grep -oE '(-|:)[[:space:]]+[A-Za-z0-9_./-]+\.md[[:space:]]*$' mkdocs.yml \
+  | sed -E 's/^(-|:)[[:space:]]+//; s/[[:space:]]+$//' | sort -u)
 doc_pages=$(cd docs && find . -name '*.md' -not -path './assets/*' | sed 's|^\./||' | sort -u)
 
 exception_pages=""
