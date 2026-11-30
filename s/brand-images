@@ -8,7 +8,7 @@
 #   docs/assets/apple-touch-icon.png  180x180 home-screen icon, from docs/assets/ohtf-avatar.svg
 #   docs/assets/favicon-32.png        32x32 fallback favicon, from the same SVG
 #
-# Needs chromium (with network access, for the Inter web font),
+# Needs chromium (with network access, for the Atkinson Hyperlegible Next web font),
 # rsvg-convert and ImageMagick. Check the results before committing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
