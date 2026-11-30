@@ -20,8 +20,8 @@ theme:
   language: en
   logo: assets/ohtf-avatar.svg
   favicon: assets/ohtf-avatar.svg
-  # Atkinson Hyperlegible Next and Mono are served from this site by
-  # docs/stylesheets/fonts.css; false stops the theme loading Google Fonts.
+  # Atkinson Hyperlegible Next and Mono are self-hosted by the fonts.css in
+  # extra_css; false stops the theme loading them from Google Fonts.
   font: false
   icon:
     repo: fontawesome/brands/github
