@@ -73,6 +73,10 @@ advisers:
     ohtf_role: Adviser in child health
     affiliation: Professor of Child Health, University of Leeds
     photo: assets/advisers/niina-kolehmainen.jpg
+  - name: Dr Mike Kriger
+    affiliation: Anaesthetist and health IT expert
+    ohtf_role: Clinical adviser
+    photo: assets/advisers/mike-kriger.jpg
   - name: Andy Law
     ohtf_role: Technical adviser
     photo: assets/advisers/andy-law.jpg
