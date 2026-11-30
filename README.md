@@ -32,6 +32,8 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | `mkdocs.yml` | Site configuration and navigation. Every page must be in `nav:`. |
 | `docs/` | Page content in Markdown. |
 | `docs/index.md` | Landing page. Hero copy lives in its `hero:` front matter. |
+| `docs/stylesheets/fonts.css` | Self-hosted Atkinson Hyperlegible Next (text) and Mono (code). `theme.font` is `false`, so pages make no request to Google Fonts. |
+| `docs/assets/fonts/` | The variable WOFF2 font files, each family with its `OFL.txt`. |
 | `docs/stylesheets/extra.css` | Brand colour tokens and landing-page styles. |
 | `docs/assets/ohtf-avatar.svg` | OHTF forceps mark in a Surgical Green circle: the header logo, the favicon and the GitHub org profile image. |
 | `docs/assets/ohtf-mark.svg` | The forceps mark alone in Surgical Green, for larger uses on light backgrounds. |
@@ -61,4 +63,4 @@ Corrections and improvements are welcome: use the edit link on any page, or open
 
 ## Licence
 
-All content and code in this repository is licensed under [CC BY-SA 4.0](LICENSE), copyright Open Health Technology Foundation contributors. Third-party marks and project names belong to their respective owners.
+All content and code in this repository is licensed under [CC BY-SA 4.0](LICENSE), copyright Open Health Technology Foundation contributors, except the font files in `docs/assets/fonts/`, which are the Atkinson Hyperlegible Next and Mono Project Authors' work under the SIL Open Font License 1.1 (see the `OFL.txt` beside each). Third-party marks and project names belong to their respective owners.

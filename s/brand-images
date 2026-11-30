@@ -8,14 +8,15 @@
 #   docs/assets/apple-touch-icon.png  180x180 home-screen icon, from docs/assets/ohtf-avatar.svg
 #   docs/assets/favicon-32.png        32x32 fallback favicon, from the same SVG
 #
-# Needs chromium (with network access, for the Atkinson Hyperlegible Next web font),
-# rsvg-convert and ImageMagick. Check the results before committing.
+# Needs chromium, rsvg-convert and ImageMagick. The card uses the site's own
+# copy of Atkinson Hyperlegible Next, so no network access is needed. Check
+# the results before committing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-chromium --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+chromium --headless=new --disable-gpu --no-sandbox --hide-scrollbars --allow-file-access-from-files \
   --window-size=1200,630 --virtual-time-budget=10000 \
   --screenshot="$tmp/card.png" "file://$PWD/design/social-card.html" >/dev/null 2>&1
 magick "$tmp/card.png" -crop 1200x630+0+0 +repage -strip PNG24:docs/assets/social-card.png
