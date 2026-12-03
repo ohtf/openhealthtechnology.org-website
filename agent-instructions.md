@@ -60,6 +60,10 @@ s/build --strict
 
 For visual changes, inspect the rendered site at phone (390x844), tablet (768x1024) and desktop (1440x900) widths, in light and dark schemes.
 
+## Scheduled runs
+
+A scheduled cloud agent runs nightly at 06:30 Europe/London. It follows [spec/nightly.md](spec/nightly.md) and takes its work from [roadmap.md](roadmap.md). Change its priorities or permissions by committing to those files; the next run picks the change up from `main`. Unlike interactive agents, it never pushes to `main` itself: it opens at most one pull request at a time for review.
+
 ## Git Workflow
 
 - Commit each validated, coherent change with a conventional commit message, signed off (`git commit -s`).

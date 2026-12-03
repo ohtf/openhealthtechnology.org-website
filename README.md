@@ -46,6 +46,8 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | `overrides/partials/source.html` | Header link to this repository, without the theme's GitHub star, fork and release counts (which call the GitHub API). |
 | `docs/about/advisers.md` | Advisers page. Each adviser (name with any title, role, photo) is an entry in its `advisers:` front matter, rendered by `overrides/advisers.html`. |
 | `docs/assets/advisers/` | Adviser headshots, made with `s/headshot`. |
+| `roadmap.md` | Engineering and content work on the site, with stable `R` item codes. |
+| `spec/nightly.md` | Runbook for the scheduled nightly agent. |
 | `s/` | Repeated tasks: `s/docs` (serve), `s/build` (build), `s/check-docs-nav` (nav orphan check), `s/headshot` (prepare an adviser photo), `s/brand-images` (regenerate the social preview image and PNG icons). |
 
 ## Checks
