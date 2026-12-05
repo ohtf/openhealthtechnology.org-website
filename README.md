@@ -57,7 +57,7 @@ s/check-docs-nav
 s/build --strict
 ```
 
-CI runs both on every pull request. `s/check-links` requests every external link and exits non-zero for any that fail twice; 403 and 429 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
+CI runs both on every pull request. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403 and 429 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
 
 ## Contributing
 

@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
 #
-# Check the external links in docs/ and overrides/.
+# Check the external links in docs/, overrides/ and mkdocs.yml (the footer
+# and header links).
 #
 # Every http(s) URL is requested; one that fails twice, a few seconds apart,
 # is reported as broken and makes the script exit 1. A 403 or 429 means the
@@ -12,7 +13,16 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-urls=$(grep -rIhoE "https?://[^] )>\"'<\`]+" docs overrides | sed -E 's/[.,;:]+$//' | sort -u)
+# W3C namespace URIs (xmlns in SVGs) are identifiers, not links.
+urls=$(grep -rIhoE "https?://[^] )>\"'<\`]+" docs overrides mkdocs.yml \
+  | sed -E 's/[.,;:]+$//' \
+  | grep -vE '^https?://www\.w3\.org/(XML/)?[0-9]{4}/' \
+  | sort -u || true)
+
+if [[ -z $urls ]]; then
+  echo "no external links found"
+  exit 0
+fi
 
 check() {
   local url=$1 code
