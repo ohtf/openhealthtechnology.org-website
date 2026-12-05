@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Check the external links in docs/ and overrides/.
+#
+# Every http(s) URL is requested; one that fails twice, a few seconds apart,
+# is reported as broken and makes the script exit 1. A 403 or 429 means the
+# site rejects automated requests, so it is listed as "could not check" and
+# does not fail the run. Needs only bash, curl and grep.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+urls=$(grep -rIhoE "https?://[^] )>\"'<\`]+" docs overrides | sed -E 's/[.,;:]+$//' | sort -u)
+
+check() {
+  local url=$1 code
+  for attempt in 1 2; do
+    code=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 20 "$url" 2>/dev/null || true)
+    case $code in
+      2* | 3*) return 0 ;;
+      403 | 429) echo "unchecked $code $url"; return 0 ;;
+    esac
+    [[ $attempt -eq 1 ]] && sleep 5
+  done
+  echo "broken ${code:-000} $url"
+}
+export -f check
+
+results=$(printf '%s\n' "$urls" | xargs -P 8 -I{} bash -c 'check "$1"' _ {} | sort)
+
+grep '^unchecked' <<<"$results" | sed 's/^unchecked /could not check: /' || true
+grep '^broken' <<<"$results" | sed 's/^broken /BROKEN: /' || true
+
+total=$(wc -l <<<"$urls")
+broken=$(grep -c '^broken' <<<"$results" || true)
+echo "checked $total links, $broken broken"
+[[ $broken -eq 0 ]]
