@@ -6,17 +6,19 @@
 # and header links).
 #
 # Every http(s) URL is requested; one that fails twice, a few seconds apart,
-# is reported as broken and makes the script exit 1. A 403 or 429 means the
-# site rejects automated requests, so it is listed as "could not check" and
-# does not fail the run. Needs only bash, curl and grep.
+# is reported as broken and makes the script exit 1. A 403, 429 or 999 (used
+# by LinkedIn) means the site rejects automated requests, so it is listed as
+# "could not check" and does not fail the run. Needs only bash, curl and grep.
 
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# W3C namespace URIs (xmlns in SVGs) are identifiers, not links.
+# W3C namespace URIs (xmlns in SVGs) are identifiers, not links, and URLs
+# built in JavaScript or templates (${...}, {{ ... }}) are not complete.
 urls=$(grep -rIhoE "https?://[^] )>\"'<\`]+" docs overrides mkdocs.yml \
   | sed -E 's/[.,;:]+$//' \
   | grep -vE '^https?://www\.w3\.org/(XML/)?[0-9]{4}/' \
+  | grep -vE '\$\{|\{\{' \
   | sort -u || true)
 
 if [[ -z $urls ]]; then
@@ -30,7 +32,7 @@ check() {
     code=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 20 "$url" 2>/dev/null || true)
     case $code in
       2* | 3*) return 0 ;;
-      403 | 429) echo "unchecked $code $url"; return 0 ;;
+      403 | 429 | 999) echo "unchecked $code $url"; return 0 ;;
     esac
     [[ $attempt -eq 1 ]] && sleep 5
   done
