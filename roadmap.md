@@ -19,7 +19,6 @@ Work the nightly agent may pick up, in priority order. Anyone may add items here
 
 Items that need a decision, information from the planning material, or approval under the agent instructions. The nightly agent does not work on these.
 
-- [ ] **R5 - Fix TLS on the Matrix homeserver.** The site publishes `/.well-known/matrix/client` and `/.well-known/matrix/server`, which point clients and federation at `matrix.openhealthtechnology.org`, but a TLS handshake to that host fails (`tlsv1 alert internal error`, checked 2026-12-04 from outside the nightly sandbox). Until it is fixed, Matrix clients and other homeservers cannot reach OHTF. Done when `curl https://matrix.openhealthtechnology.org/_matrix/client/versions` succeeds, or the discovery files are removed if Matrix is not being run.
 
 ## House-Style Audit
 
@@ -41,3 +40,5 @@ Strongest compliant patterns: SHA-pinned actions with `# vX.Y.Z` comments and le
 Deliberate exceptions: no `s/test` or `s/install` (a content site has no test suite or installable binary; `s/build --strict` and `s/check-docs-nav` are the checks); the CI badge and Quick start in the README already follow `repo-presentation.md`.
 
 ## Done
+
+- [x] **R5 - Fix TLS on the Matrix homeserver.** Closed 2026-12-06 without a fix: the Matrix server was a testbed that OHTF is not pursuing for now, so the `/.well-known/matrix/` discovery files and their copy step in `s/build` were removed instead.
