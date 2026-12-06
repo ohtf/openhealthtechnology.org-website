@@ -12,10 +12,11 @@ Closes #
 ## Checklist
 
 - [ ] `s/check-docs-nav` and `s/build --strict` pass locally
+- [ ] Every commit is signed off under the [DCO](https://openhealthtechnology.org/community/dco/) (`git commit -s`)
 - [ ] Every new page is listed in `nav:` in `mkdocs.yml`
 - [ ] Prose is British English with no em dashes and no hard-wrapped Markdown
 - [ ] Visual changes were checked at phone, tablet and desktop widths in light and dark schemes
-- [ ] The change follows [agent-instructions.md](../agent-instructions.md), including the legal and governance invariants
+- [ ] The change follows [agent-instructions.md](https://github.com/ohtf/openhealthtechnology.org-website/blob/main/agent-instructions.md), including the legal and governance invariants
 - [ ] No secrets, patient-identifiable data, confidential planning material or unlicensed content are included
 
 </details>
