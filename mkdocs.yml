@@ -65,6 +65,9 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/ohtf
       name: OHTF on GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/company/147007030
+      name: OHTF on LinkedIn
     - icon: fontawesome/brands/x-twitter
       link: https://x.com/ohtfdotorg
       name: OHTF on X
@@ -94,6 +97,8 @@ nav:
           - clincalc: projects/clincalc.md
           - Digital PEWS: projects/digital-pews.md
           - SAFETY.md: projects/safety-md.md
+      - Partner projects:
+          - Turva: projects/turva.md
       - Candidate projects: projects/candidates.md
       - Experimental:
           - Panic Button: projects/panic-button.md

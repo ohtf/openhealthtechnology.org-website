@@ -1,10 +1,10 @@
 ---
-description: NHS Number libraries for Python and JavaScript - validate, normalise and classify NHS and CHI numbers, with shared test vectors so every implementation gives the same answers.
+description: NHS Number libraries for Python, JavaScript and Java - validate, normalise and classify NHS and CHI numbers, with shared test vectors so every implementation gives the same answers.
 ---
 
 # NHS Number
 
-OHTF's NHS Number libraries validate and normalise NHS Numbers, including the Scottish CHI and Northern Irish H&C ranges, and check which region a number belongs to. There are two packages, which give the same answers because both are tested against one shared set of test vectors.
+OHTF's NHS Number libraries validate and normalise NHS Numbers, including the Scottish CHI and Northern Irish H&C ranges, and check which region a number belongs to. There are libraries for Python, JavaScript and Java, which give the same answers because all three are tested against one shared set of test vectors.
 
 **Python:** the `nhs-number` package on PyPI, which also formats numbers and generates synthetic ones for testing.
 
@@ -14,13 +14,17 @@ OHTF's NHS Number libraries validate and normalise NHS Numbers, including the Sc
 
 [npm](https://www.npmjs.com/package/@ohtf/nhs-number-js){ .md-button .md-button--primary } [Source](https://github.com/ohtf/nhs-number-js){ .md-button }
 
+**Java:** `nhs-number-java`, a prototype library for Java 17 and later, not yet published to Maven Central.
+
+[Source](https://github.com/ohtf/nhs-number-java){ .md-button }
+
 ## Checking NHS Numbers once, correctly
 
 The NHS Number is how health and care services in England, Wales and the Isle of Man identify a patient, and related ranges do the same in Scotland and Northern Ireland. Almost every piece of NHS software handles one. A wrongly validated or mistyped number can attach information to the wrong person, so the rules for checking one should be implemented once, correctly, and shared.
 
 - **One well-tested implementation per language** instead of the same checksum and range rules rewritten in every product.
-- **Shared test vectors.** A language-agnostic file of test cases records exactly how the libraries behave. The JavaScript package runs the Python library's vectors unmodified, and a port in any other language can prove it gives the same answers in the same way. The [Rust implementation](candidates.md#nhs-number-for-rust) is another such port.
-- **Scottish CHI numbers handled properly.** Both libraries check the date encoded in a CHI number and accept the Modulus 10 check digit some CHI numbers use, cases that some other validators miss.
+- **Shared test vectors.** A language-agnostic file of test cases records exactly how the libraries behave. The JavaScript and Java libraries run the Python library's vectors unmodified, and a port in any other language can prove it gives the same answers in the same way. The [Rust implementation](candidates.md#nhs-number-for-rust) is another such port.
+- **Scottish CHI numbers handled properly.** The libraries check the date encoded in a CHI number and accept the Modulus 10 check digit some CHI numbers use, cases that some other validators miss.
 - **Synthetic numbers for testing.** The Python package can generate valid numbers from ranges set aside for testing, so developers never need to use a real patient's number.
 
 The Python library was previously hosted by the Faculty of Clinical Informatics. When the Faculty closed, it moved to OHTF, which is part of [why OHTF exists](../about/index.md#origins).
@@ -88,6 +92,21 @@ Output from version 0.1.0, installed from npm.
 | Source | [github.com/ohtf/nhs-number-js](https://github.com/ohtf/nhs-number-js) |
 | Documentation | The repository [README](https://github.com/ohtf/nhs-number-js#readme) and [validation contract](https://github.com/ohtf/nhs-number-js/blob/main/spec/standard.md) |
 
+### Java
+
+| | |
+| --- | --- |
+| Lifecycle status | Part of the same Foundation Project, [Incubating](../governance/project-lifecycle.md) |
+| Current version | 0.1.0-SNAPSHOT, a prototype. Not yet on Maven Central; build it from source with Maven. |
+| Runs on | Java 17 and later. No runtime dependencies. |
+| Licence | MIT for code; documentation CC BY-SA 4.0 |
+| Authors | Marcus Baw, building on the Python library |
+| Clinical Safety Officer | Not applicable to the library on its own; systems that use it assess it within their own clinical safety case |
+| Medical device | Preliminary assessment: standalone identifier validation has no diagnostic or therapeutic purpose. Not yet signed off. |
+| Clinical safety documentation | [`SAFETY.md`](https://github.com/ohtf/nhs-number-java/blob/main/SAFETY.md), with its hazards and mitigations. Not approved for live patient workflows. |
+| Source | [github.com/ohtf/nhs-number-java](https://github.com/ohtf/nhs-number-java) |
+| Documentation | The repository [README](https://github.com/ohtf/nhs-number-java#readme) and [validation contract](https://github.com/ohtf/nhs-number-java/blob/main/spec/standard.md) |
+
 Validating an NHS Number checks its format, check digit and range. It does not confirm that the number was issued or that it belongs to the patient in front of you.
 
 Why is all this public? See [why we publish so much](../transparency/why-we-publish.md).
@@ -101,4 +120,4 @@ The people who look after this project day to day:
 
 ## Get involved
 
-Report problems or suggest improvements as issues on the [Python](https://github.com/ohtf/nhs-number-py/issues) or [JavaScript](https://github.com/ohtf/nhs-number-js/issues) repository. If you are implementing NHS Number handling in another language, the [guide for other languages](https://ohtf.github.io/nhs-number-py/other-languages/) explains how to use the shared test vectors.
+Report problems or suggest improvements as issues on the [Python](https://github.com/ohtf/nhs-number-py/issues), [JavaScript](https://github.com/ohtf/nhs-number-js/issues) or [Java](https://github.com/ohtf/nhs-number-java/issues) repository. If you are implementing NHS Number handling in another language, the [guide for other languages](https://ohtf.github.io/nhs-number-py/other-languages/) explains how to use the shared test vectors.

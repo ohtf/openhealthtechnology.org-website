@@ -79,15 +79,16 @@ OHTF accepts open-source projects that meet four tests:
 
 ## Projects
 
-Foundation Projects are maintained under [github.com/ohtf](https://github.com/ohtf). Candidate projects are public, in active development and going through [project onboarding](projects/bring-a-project.md).
+Foundation Projects are maintained under [github.com/ohtf](https://github.com/ohtf). Partner projects are owned elsewhere and delivered with OHTF. Candidate projects are public, in active development and going through [project onboarding](projects/bring-a-project.md).
 
 | Project | What it does | Status |
 | --- | --- | --- |
 | [`oct` - Open Clinical Terminology](projects/oct.md) | An open, community-owned clinical terminology. | Foundation Project |
-| [NHS Number](projects/nhs-number.md) | Validate and normalise NHS Numbers in Python and JavaScript. | Foundation Project |
+| [NHS Number](projects/nhs-number.md) | Validate and normalise NHS Numbers in Python, JavaScript and Java. | Foundation Project |
 | [clincalc](projects/clincalc.md) | Open, auditable clinical calculators, each citing primary literature and tested against published vectors. | Foundation Project |
 | [Digital PEWS](projects/digital-pews.md) | A charting and scoring component for the National Paediatric Early Warning System, with SMART on FHIR. | Foundation Project |
 | [SAFETY.md](projects/safety-md.md) | A repository-native convention, templates and agent skills for clinical safety documentation. | Foundation Project |
+| [Turva](projects/turva.md) | A clinical safety platform that keeps hazards, risk assessments and safety cases as versioned, auditable evidence. | Partner project |
 | [sct](projects/candidates.md#sct) | A local-first SNOMED CT toolchain: from RF2 release to SQL, Parquet, Markdown and fast local queries. | Candidate |
 | [GitEHR](projects/candidates.md#gitehr) | A decentralised, multi-contributor electronic health record that uses Git as its storage layer. | Candidate |
 

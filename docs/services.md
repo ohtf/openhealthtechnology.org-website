@@ -8,7 +8,7 @@ The code in Foundation Projects is free to use, study, change and share, and it 
 
 Service income pays for the maintenance, security fixes and safety work that keep the shared projects healthy. It does not buy exclusive rights, and it never makes a Foundation Project less open. See the [open-source commitment](governance/open-source-commitment.md).
 
-For example, OHTF provides [integration, training and support for Digital PEWS](projects/digital-pews.md) to NHS organisations.
+For example, OHTF provides [integration, training and support for Digital PEWS](projects/digital-pews.md) to NHS organisations, and delivers the [Turva](projects/turva.md) clinical safety platform, a partner project, for NHS organisations to run on their own infrastructure.
 
 ## Hosted services
 

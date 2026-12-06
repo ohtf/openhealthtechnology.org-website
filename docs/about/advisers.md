@@ -6,7 +6,7 @@ description: The clinical, technical and specialist advisers to the Open Health 
 # Founders stay in their set order. Keep advisers in alphabetical order of
 # surname, ignoring titles such as Dr and Prof.
 # affiliation (optional) is their main job or post elsewhere, shown first.
-# core_teams (optional) lists the Foundation Projects whose core team they
+# core_teams (optional) lists the projects (Foundation or partner) whose core team they
 # are on; each project page lists its core team too, so keep both in step.
 founders:
   - name: Dr Marcus Baw
@@ -25,9 +25,14 @@ founders:
         page: projects/safety-md/
       - name: Panic Button
         page: projects/panic-button/
+      - name: Turva
+        page: projects/turva/
   - name: Nadia Kuftinoff Baw
     ohtf_role: Founder and adviser, digital transformation
     photo: assets/advisers/nadia-kuftinoff-baw.jpg
+    core_teams:
+      - name: Turva
+        page: projects/turva/
 advisers:
   - name: Dr Lia Ali
     affiliation: Consultant psychiatrist
@@ -39,6 +44,7 @@ advisers:
     photo: assets/advisers/mark-bailey.jpg
     core_teams:
       - name: Turva
+        page: projects/turva/
   - name: Dr Mike Bainbridge
     affiliation: Retired GP
     ohtf_role: Clinical adviser
@@ -121,6 +127,7 @@ advisers:
     photo: assets/advisers/grant-vallance.jpg
     core_teams:
       - name: Turva
+        page: projects/turva/
   - name: Theo Vararu
     ohtf_role: Engineering and open source adviser
     photo: assets/advisers/theo-vararu.jpg

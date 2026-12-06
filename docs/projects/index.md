@@ -4,7 +4,7 @@ description: Foundation Projects, candidate projects and experimental projects a
 
 # Projects
 
-**Foundation Projects** live at [github.com/ohtf](https://github.com/ohtf), with named maintainers and OHTF's [governance](../governance/index.md). **[Candidate projects](candidates.md)** are public, open-source projects going through [onboarding](bring-a-project.md); until they join, each is governed by its original home. When a project joins, its repository transfers to github.com/ohtf and the old address redirects. **Experimental projects** are early work started within OHTF that is not yet ready for use.
+**Foundation Projects** live at [github.com/ohtf](https://github.com/ohtf), with named maintainers and OHTF's [governance](../governance/index.md). **[Candidate projects](candidates.md)** are public, open-source projects going through [onboarding](bring-a-project.md); until they join, each is governed by its original home. When a project joins, its repository transfers to github.com/ohtf and the old address redirects. **Partner projects** are open-source projects owned and governed elsewhere that OHTF works with and delivers for customers. **Experimental projects** are early work started within OHTF that is not yet ready for use.
 
 Each project's stage is defined in the [project lifecycle](../governance/project-lifecycle.md). Each Foundation Project has its own page with key facts, including its clinical safety and medical device position; see [why we publish so much](../transparency/why-we-publish.md).
 
@@ -20,11 +20,11 @@ An open, community-owned clinical terminology, developed clean-room from contrib
 
 ### NHS Number
 
-Libraries that validate and normalise NHS Numbers, including the Scottish CHI and Northern Irish H&C ranges, with region checks: the `nhs-number` Python package, which also formats and generates numbers, and `@ohtf/nhs-number-js` for JavaScript and TypeScript. Both pass the same language-agnostic set of test vectors, which any port to another language can use to prove it gives the same answers.
+Libraries that validate and normalise NHS Numbers, including the Scottish CHI and Northern Irish H&C ranges, with region checks: the `nhs-number` Python package, which also formats and generates numbers, `@ohtf/nhs-number-js` for JavaScript and TypeScript, and a prototype Java library. All three are tested against the same language-agnostic set of test vectors, which any port to another language can use to prove it gives the same answers.
 
 **Status:** Incubating.
 
-[Project page and key facts](nhs-number.md) · [Python documentation](https://ohtf.github.io/nhs-number-py/) · [Python source](https://github.com/ohtf/nhs-number-py) · [PyPI](https://pypi.org/project/nhs-number/) · [JavaScript source](https://github.com/ohtf/nhs-number-js) · [npm](https://www.npmjs.com/package/@ohtf/nhs-number-js)
+[Project page and key facts](nhs-number.md) · [Python documentation](https://ohtf.github.io/nhs-number-py/) · [Python source](https://github.com/ohtf/nhs-number-py) · [PyPI](https://pypi.org/project/nhs-number/) · [JavaScript source](https://github.com/ohtf/nhs-number-js) · [npm](https://www.npmjs.com/package/@ohtf/nhs-number-js) · [Java source](https://github.com/ohtf/nhs-number-java)
 
 ### clincalc
 
@@ -49,6 +49,14 @@ A repository-native convention for clinical safety documentation, with a specifi
 **Status:** Incubating.
 
 [Project page and key facts](safety-md.md) · [Specification](https://github.com/ohtf/SAFETY.md/blob/main/spec/specification.md) · [Source](https://github.com/ohtf/SAFETY.md)
+
+## Partner projects
+
+### Turva
+
+An open-source platform for managing clinical safety evidence: hazards, risk assessments, mitigations and safety cases, with a Git-based audit trail. Turva is owned and governed by the Turva team; OHTF delivers it for NHS organisations. It is pre-release and not yet suitable for a safety case an organisation will rely on.
+
+[Project page and key facts](turva.md) · [Website](https://turva.org) · [Source](https://github.com/turva-uk/turva)
 
 ## Candidate projects
 
