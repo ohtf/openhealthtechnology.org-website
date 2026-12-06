@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://openhealthtechnology.org/community/security/
+    about: Do not open a public issue. Report vulnerabilities privately, as described in the security policy.
+  - name: Report a problem with an OHTF project
+    url: https://openhealthtechnology.org/projects/
+    about: This repository is the website only. Open project issues on that project's own repository, linked from the projects page.
+  - name: Contact OHTF
+    url: https://openhealthtechnology.org/contact/
+    about: Partnerships, hosting and support, bringing a project to OHTF, or anything else.
