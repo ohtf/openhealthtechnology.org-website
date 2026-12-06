@@ -69,6 +69,16 @@ A scheduled cloud agent runs nightly at 06:30 Europe/London. It follows [spec/ni
 - Commit each validated, coherent change with a conventional commit message, signed off (`git commit -s`).
 - Push each validated commit to `main` without waiting to be asked. Changes are atomic, conventional commits that are easy to roll back, and every push redeploys the site, so check the deploy succeeds and the live page shows the change (standing permission from Marcus Baw, 2026-11-14).
 
+## Embedding a video
+
+Decided 6 December 2026: where an OHTF project is discussed on Marcus Baw's YouTube channel, [@EverythingDigitalHealth](https://www.youtube.com/@EverythingDigitalHealth), the video may be embedded on that project's page, but only once Marcus has approved that specific video. Never embed a video without his approval, or videos from any other channel. Name the video and record the approval in the commit message.
+
+Embed it so the page makes no request to YouTube until the reader chooses to play, as the Digital PEWS page does (`docs/projects/digital-pews.md`):
+
+1. Save the video's thumbnail to `docs/assets/videos/<video-id>.jpg` at 1280 x 720 with metadata stripped (`magick <thumbnail> -resize 1280x720 -strip -quality 80 <output>`).
+2. In a `<figure class="ohtf-video-figure" markdown>`, link that thumbnail to the video's YouTube address with the attributes `{ .ohtf-video data-youtube-id="<video-id>" data-title="<video title>" }`. Start the image's alt text with "Play video:", and say in the caption that the video loads from YouTube only when played.
+3. `docs/javascripts/video.js` swaps the link for the `youtube-nocookie.com` player when clicked. Without JavaScript the link opens YouTube. Never use a plain YouTube `<iframe>` in page content.
+
 ## Approval Required
 
 Ask before force-pushing, changing GitHub Pages or DNS settings, editing workflow permissions, or publishing anything that describes OHTF's legal status, governance or partners differently from the planning material.

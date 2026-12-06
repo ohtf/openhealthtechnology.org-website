@@ -28,6 +28,13 @@ Digital PEWS is one open, inspectable implementation of the chart that any EPR c
 - **Plain web technology.** Plain HTML, CSS and JavaScript, with no framework and no build step, so it is simple to host, review and maintain.
 - **Open and auditable.** The source code is published under LGPL-3.0-or-later and the documentation and clinical content under CC BY-SA 4.0. Its scoring rules are defined in a machine-readable specification, traced to the NHS NPEWS source material and checked by automated tests.
 
+## Watch the talk
+
+<figure class="ohtf-video-figure" markdown>
+[![Play video: How to get Digital PEWS Charts Everywhere Without The Pain, Marcus Baw at PCHT 2026](../assets/videos/OxCY8Hgc3GQ.jpg){ width="1280" height="720" loading="lazy" }](https://www.youtube.com/watch?v=OxCY8Hgc3GQ){ .ohtf-video data-youtube-id="OxCY8Hgc3GQ" data-title="How to get Digital PEWS Charts Everywhere Without The Pain - PCHT 2026" }
+<figcaption>Marcus Baw's PCHT 2026 talk on why buying PEWS charts one supplier at a time fails, and how a shared open-source component avoids it, with a demonstration. The video loads from YouTube only when you press play.</figcaption>
+</figure>
+
 ## Key facts
 
 | | |

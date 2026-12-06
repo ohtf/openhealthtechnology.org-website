@@ -34,6 +34,7 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | `docs/index.md` | Landing page. Hero copy lives in its `hero:` front matter. |
 | `docs/stylesheets/fonts.css` | Self-hosted Atkinson Hyperlegible Next (text) and Mono (code). `theme.font` is `false`, so pages make no request to Google Fonts. |
 | `docs/assets/fonts/` | The variable WOFF2 font files, each family with its `OFL.txt`. |
+| `docs/javascripts/video.js` | Click-to-load video embeds; see "Embedding a video" in `agent-instructions.md`. |
 | `docs/stylesheets/extra.css` | Brand colour tokens and landing-page styles. |
 | `docs/assets/ohtf-avatar.svg` | OHTF forceps mark in a Surgical Green circle: the header logo, the favicon and the GitHub org profile image. |
 | `docs/assets/ohtf-mark.svg` | The forceps mark alone in Surgical Green, for larger uses on light backgrounds. |
