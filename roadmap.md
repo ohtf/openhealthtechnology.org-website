@@ -11,7 +11,7 @@ Last house-style audit: 2026-12-04
 Work the nightly agent may pick up, in priority order. Anyone may add items here; keep each one small enough to finish, validate and review in one pull request.
 
 - [x] **R1 - Add an external link check script.** Add `s/check-links`, which extracts every `http(s)` URL from `docs/` and `overrides/` and reports those that fail twice, treating 403 and 429 as "could not check". Prefer a small bash or standard-library Python script over a new dependency; if a tool such as lychee is clearly better, follow house-style `dependencies.md`. Document it in the README and `s/` list, and use it from [spec/nightly.md](spec/nightly.md). Done 2026-12-05.
-- [ ] **R2 - Add pull request and issue templates.** Add `.github/pull_request_template.md` and bug report and feature request issue templates, adapted from house-style `examples/new-repo-template/` to a content website.
+- [x] **R2 - Add pull request and issue templates.** Add `.github/pull_request_template.md` and bug report and feature request issue templates, adapted from house-style `examples/new-repo-template/` to a content website. Done 2026-12-06.
 - [ ] **R3 - Lint Markdown in CI.** Add a markdownlint configuration based on house-style `examples/new-repo-template/markdownlint.json` (no line-length rule, since Markdown is not hard-wrapped), fix existing violations, and run it in `ci.yml` with SHA-pinned actions.
 - [ ] **R4 - Make the repository REUSE compliant.** Follow house-style `licensing.md`: add `LICENSES/`, a `REUSE.toml` covering content, scripts, fonts (OFL) and images, and a REUSE lint step in CI.
 
