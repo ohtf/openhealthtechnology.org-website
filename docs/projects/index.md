@@ -68,6 +68,12 @@ Public, open-source projects proposed or invited to join OHTF and going through 
 
 Early work started within OHTF and not yet proposed as a Foundation Project. Experimental projects are not ready for use and may change completely or stop.
 
+### opengrowth
+
+An open-source growth calculation engine for children: SDS, centiles and chart coordinates against the UK-WHO, WHO, CDC, Trisomy 21 and Turner syndrome references, with a command-line tool and an HTTP API compatible with the RCPCH Digital Growth Charts API. Not for clinical use.
+
+[Project page and key facts](opengrowth.md) · [Documentation](https://ohtf.github.io/opengrowth/) · [Source](https://github.com/ohtf/opengrowth)
+
 ### Panic Button
 
 An open-source, LAN-first staff panic alarm for GP practices and other small workplaces.

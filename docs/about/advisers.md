@@ -25,6 +25,8 @@ founders:
         page: projects/safety-md/
       - name: Panic Button
         page: projects/panic-button/
+      - name: opengrowth
+        page: projects/opengrowth/
       - name: Turva
         page: projects/turva/
   - name: Nadia Kuftinoff Baw
