@@ -37,7 +37,11 @@ hero:
       - output: "False"
 ---
 
+<!-- The front-matter title is the share title used by overrides/main.html; this heading is the page's only visible H1, so md025 does not apply. -->
+
+<!-- pyml disable md025 -->
 # Open Health Technology Foundation
+<!-- pyml enable md025 -->
 
 <div class="ohtf-belief" markdown>
 

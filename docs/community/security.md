@@ -12,7 +12,7 @@ Health software handles sensitive data and can affect patient care, so we take s
 
 Report them privately, either:
 
-- through GitHub's **private vulnerability reporting** on the affected repository (the *Security* tab, then *Report a vulnerability*); or
+- through GitHub's **private vulnerability reporting** on the affected repository (the _Security_ tab, then _Report a vulnerability_); or
 - by email to **[security@openhealthtechnology.org](mailto:security@openhealthtechnology.org)**.
 
 Please include:

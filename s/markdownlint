@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Lint every tracked Markdown file with pymarkdown, using .pymarkdown.json
+# (the house-style markdownlint settings: no line-length rule, since Markdown
+# is not hard-wrapped). Install it first with
+#   ./.venv/bin/pip install -r requirements-dev.txt
+#
+# Settings that differ from house-style's markdownlint.json, which the JSON
+# config cannot explain itself:
+# - md046 (code block style) is off. Zensical admonition bodies (!!! note) are
+#   indented four spaces, which pymarkdown reads as indented code blocks.
+#
+# The Articles of Association are reproduced verbatim from the filed document,
+# so their formatting is not changed to suit the linter.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if [[ -x .venv/bin/pymarkdown ]]; then
+  PYMARKDOWN=.venv/bin/pymarkdown
+else
+  PYMARKDOWN=pymarkdown
+fi
+
+git ls-files -z '*.md' ':!:docs/transparency/articles-of-association.md' \
+  | xargs -0 "$PYMARKDOWN" --config .pymarkdown.json scan "$@"

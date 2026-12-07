@@ -20,9 +20,7 @@ assignees: ''
 
 ## Reproduction Steps
 
-1.
-2.
-3.
+<!-- Number each step, starting from the page address. -->
 
 ## Environment
 

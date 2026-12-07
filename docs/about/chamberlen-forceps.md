@@ -4,7 +4,7 @@ description: Why OHTF's logo is a pair of Chamberlen forceps - a historical warn
 
 # Our logo: why we chose the Chamberlen forceps
 
-![](../assets/ohtf-mark.svg){ .ohtf-logo-figure width="80" height="129" }
+![The OHTF logo: a pair of Chamberlen forceps.](../assets/ohtf-mark.svg){ .ohtf-logo-figure width="80" height="129" }
 
 OHTF's logo is a pair of Chamberlen forceps. We chose them because their story is a warning we never want to repeat.
 
@@ -52,6 +52,6 @@ The lesson of the Chamberlens is not that every health technology must be given 
 
 ## Sources
 
-[^dunn]: P Dunn, [*The Chamberlen family (1560-1728) and obstetric forceps*](https://pmc.ncbi.nlm.nih.gov/articles/PMC1721004/), *Archives of Disease in Childhood: Fetal and Neonatal Edition* 1999;81:F232-F234.
+[^dunn]: P Dunn, [_The Chamberlen family (1560-1728) and obstetric forceps_](https://pmc.ncbi.nlm.nih.gov/articles/PMC1721004/), _Archives of Disease in Childhood: Fetal and Neonatal Edition_ 1999;81:F232-F234.
 
-[^birth]: S Sheikh, I Ganesaratnam and H Jan, [*The birth of forceps*](https://pmc.ncbi.nlm.nih.gov/articles/PMC3704058/), *JRSM Short Reports* 2013;4(7). The [RCP Museum's Hugh Chamberlen biography](https://history.rcp.ac.uk/inspiring-physicians/hugh-chamberlen) gives useful primary-era quotations but notes that the underlying 1878 biography reflects the biases of its time.
+[^birth]: S Sheikh, I Ganesaratnam and H Jan, [_The birth of forceps_](https://pmc.ncbi.nlm.nih.gov/articles/PMC3704058/), _JRSM Short Reports_ 2013;4(7). The [RCP Museum's Hugh Chamberlen biography](https://history.rcp.ac.uk/inspiring-physicians/hugh-chamberlen) gives useful primary-era quotations but notes that the underlying 1878 biography reflects the biases of its time.

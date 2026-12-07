@@ -11,7 +11,7 @@ Closes #
 
 ## Checklist
 
-- [ ] `s/check-docs-nav` and `s/build --strict` pass locally
+- [ ] `s/check-docs-nav`, `s/markdownlint` and `s/build --strict` pass locally
 - [ ] Every commit is signed off under the [DCO](https://openhealthtechnology.org/community/dco/) (`git commit -s`)
 - [ ] Every new page is listed in `nav:` in `mkdocs.yml`
 - [ ] Prose is British English with no em dashes and no hard-wrapped Markdown

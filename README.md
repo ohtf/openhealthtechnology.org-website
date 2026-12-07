@@ -50,16 +50,17 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | `docs/assets/advisers/` | Adviser headshots, made with `s/headshot`. |
 | `roadmap.md` | Engineering and content work on the site, with stable `R` item codes. |
 | `spec/nightly.md` | Runbook for the scheduled nightly agent. |
-| `s/` | Repeated tasks: `s/docs` (serve), `s/build` (build), `s/check-docs-nav` (nav orphan check), `s/check-links` (external link check), `s/headshot` (prepare an adviser photo), `s/brand-images` (regenerate the social preview image and PNG icons). |
+| `s/` | Repeated tasks: `s/docs` (serve), `s/build` (build), `s/check-docs-nav` (nav orphan check), `s/markdownlint` (Markdown lint, configured in `.pymarkdown.json`), `s/check-links` (external link check), `s/headshot` (prepare an adviser photo), `s/brand-images` (regenerate the social preview image and PNG icons). |
 
 ## Checks
 
 ```sh
 s/check-docs-nav
+s/markdownlint
 s/build --strict
 ```
 
-CI runs both on every pull request. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403, 429 and 999 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
+CI runs all three on every pull request. `s/markdownlint` needs the linters from `requirements-dev.txt`. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403, 429 and 999 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
 
 ## Contributing
 

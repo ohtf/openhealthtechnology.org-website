@@ -4,7 +4,7 @@ description: Why a new foundation for open-source health technology, and how OHT
 
 # Why OHTF exists
 
-The question we are asked most is a fair one: *why isn't this a job for an existing organisation?*
+The question we are asked most is a fair one: _why isn't this a job for an existing organisation?_
 
 The short answer is that there are excellent organisations on every side of this space, and each one is built for a different job. None of them is designed to be a health-specific home for open-source clinical software: libraries, tools and services that implementers build on. OHTF is built for exactly that, and it works alongside the others rather than in competition with them.
 

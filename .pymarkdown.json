@@ -1,0 +1,33 @@
+{
+  "extensions": {
+    "front-matter": {
+      "enabled": true
+    }
+  },
+  "plugins": {
+    "md013": {
+      "enabled": false
+    },
+    "md033": {
+      "enabled": false
+    },
+    "md041": {
+      "enabled": false
+    },
+    "md024": {
+      "siblings_only": true
+    },
+    "md029": {
+      "style": "ordered"
+    },
+    "md046": {
+      "enabled": false
+    },
+    "md049": {
+      "style": "underscore"
+    },
+    "md050": {
+      "style": "asterisk"
+    }
+  }
+}
