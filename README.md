@@ -19,6 +19,8 @@ s/docs
 
 `s/docs` serves the site with live reload on the first free port between 8000 and 8030 and opens your browser.
 
+To run the linters too, also install `requirements-dev.txt`, which pins them to exact versions: `./.venv/bin/pip install -r requirements-dev.txt`.
+
 ## What it is
 
 A static site built with [Zensical](https://zensical.org/) and deployed to GitHub Pages. It has a custom landing page (after the Material for MkDocs `home.html` pattern), and everything else is ordinary Markdown documentation: about, projects, services, governance, community policies and contact.

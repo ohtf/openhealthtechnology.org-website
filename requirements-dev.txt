@@ -1,0 +1,6 @@
+# Linters for local checks, the nightly agent and CI. Pinned to exact versions
+# so every run uses the same tools; Dependabot's pip updates keep them current.
+# Install alongside requirements.txt: ./.venv/bin/pip install -r requirements-dev.txt
+pymarkdownlnt==0.9.42
+reuse==6.3.0
+zizmor==1.33.1

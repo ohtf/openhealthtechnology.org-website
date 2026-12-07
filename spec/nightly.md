@@ -26,10 +26,12 @@ It must not push to `main`, merge its own pull requests, force-push, change work
 
 ```sh
 python3 -m venv .venv
-./.venv/bin/pip install -r requirements.txt
+./.venv/bin/pip install -r requirements.txt -r requirements-dev.txt
 s/check-docs-nav
 s/build --strict
 ```
+
+`requirements-dev.txt` pins the linters (pymarkdown, reuse, zizmor) to exact versions. Use them from `.venv/bin/`; do not fetch tools with `npx`, `pipx run` or unpinned installs. If a task needs a tool that is not pinned there, add it to `requirements-dev.txt` at an exact version in that task's pull request.
 
 If the baseline fails on `main`, fixing it is the night's task: skip to step 5 with that as the work item.
 
