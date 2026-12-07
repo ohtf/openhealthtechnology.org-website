@@ -19,7 +19,7 @@ Work the nightly agent may pick up, in priority order. Anyone may add items here
 
 Items that need a decision, information from the planning material, or approval under the agent instructions. The nightly agent does not work on these.
 
-- [ ] **R6 - Add the five listed advisers who have no profile.** Tony Yates, Jon Hoeksma, Joel Parker Henderson, James Freed and William Lumb have agreed to be listed as advisers but are not on the Advisers page. Each needs a role, an optional affiliation and a photo from Marcus; then follow "Adding an adviser" in `agent-instructions.md`.
+- [ ] **R6 - Add the five listed advisers who have no profile.** On hold (2026-12-07). Tony Yates, Jon Hoeksma, Joel Parker Henderson, James Freed and William Lumb agreed informally to be listed, but none has yet confirmed by email or sent a photo. Add each one only after Marcus confirms both, following "Adding an adviser" in `agent-instructions.md`.
 
 ## House-Style Audit
 

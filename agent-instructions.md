@@ -47,7 +47,7 @@ OHTF should read as principled and distinctive, not as a generic health tech con
 
 ## Adding an adviser
 
-Use this procedure for every adviser, in this order.
+Use this procedure for every adviser, in this order. Start only when Marcus confirms the adviser has agreed formally by email and has sent their photo; informal agreement is not enough.
 
 1. **Record them in the planning material.** In `team/advisors.md` in the OHTF planning folder (ask the maintainer where it is), add them under `## Confirmed`, as a `### <display name>` heading with their details below: display name (including any title), role, photo source, and the date added. Check they are already in that file's "Listed Advisers" consent list; if not, stop and ask. Never record private contact details there.
 2. **Make the headshot.** Download the supplied photo into its own new, empty temporary directory, then run `s/headshot <photo> <slug>`. If the photo is a screenshot or a wide scene (app buttons, other people, the subject small in frame), first crop it to head and shoulders with `magick <photo> -crop WxH+X+Y +repage <cropped>` into the same temporary directory, and run `s/headshot` on the cropped copy (slug is their name in lowercase hyphen-case, for example `michael-barton`). Every photo goes through `s/headshot`, never by hand, so all headshots share the same monochrome treatment, evened-out tonality, square crop and stripped metadata. Open the result and check the face is not cut off; if it is, rerun with `north` or another gravity.
