@@ -1,5 +1,6 @@
 # Checks every pull request and push: the nav has no orphaned or missing
-# pages, and the site builds. Deployment lives in docs.yml and runs on main
+# pages, the linters pass (s/lint, pinned in requirements-dev.txt), and the
+# site builds. Deployment lives in docs.yml and runs on main
 # only, so these checks are what block a broken pull request.
 
 name: ci
@@ -25,6 +26,22 @@ jobs:
         with:
           python-version: "3.x"
       - run: pip install -r requirements.txt -r requirements-dev.txt
-      - run: s/markdownlint
-      - run: reuse lint
+      - run: s/lint markdown reuse
       - run: zensical build --clean --strict
+
+  # zizmor gets its own job, as house-style ci.md requires, so a workflow
+  # security finding is reported separately from content and licence checks.
+  workflow-security:
+    name: GitHub Actions security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+      - run: pip install -r requirements-dev.txt
+      - run: s/lint zizmor
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Run the linters pinned in requirements-dev.txt. With no arguments, run them
+# all; or name the ones to run:
+#
+#   s/lint                  markdown, reuse and zizmor
+#   s/lint markdown reuse   only those two (CI runs zizmor as its own job)
+#
+# Install them first with ./.venv/bin/pip install -r requirements-dev.txt
+# zizmor runs its online audits when GH_TOKEN is set, and offline otherwise.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+tool() {
+  if [[ -x ".venv/bin/$1" ]]; then echo ".venv/bin/$1"; else echo "$1"; fi
+}
+
+checks=("$@")
+if [[ ${#checks[@]} -eq 0 ]]; then
+  checks=(markdown reuse zizmor)
+fi
+
+for check in "${checks[@]}"; do
+  echo >&2 "== $check"
+  case $check in
+    markdown) s/markdownlint ;;
+    reuse) "$(tool reuse)" lint ;;
+    zizmor) "$(tool zizmor)" --strict-collection . ;;
+    *)
+      echo >&2 "unknown check: $check (expected markdown, reuse or zizmor)"
+      exit 2
+      ;;
+  esac
+done

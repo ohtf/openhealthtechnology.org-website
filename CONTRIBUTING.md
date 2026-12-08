@@ -19,7 +19,7 @@ Thanks for helping improve the OHTF website.
 
 ```sh
 s/check-docs-nav
-s/markdownlint
+s/lint
 s/build --strict
 ```
 

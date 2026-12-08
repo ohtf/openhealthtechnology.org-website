@@ -6,9 +6,11 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+    # zizmor's dependabot-cooldown audit requires at least 7 days. Cooldowns
+    # never delay security updates.
     cooldown:
-      default-days: 1
-      semver-patch-days: 3
+      default-days: 7
+      semver-patch-days: 7
       semver-minor-days: 7
       semver-major-days: 14
     groups:
@@ -26,7 +28,7 @@ updates:
       interval: "weekly"
       day: "monday"
     cooldown:
-      default-days: 1
+      default-days: 7
     groups:
       github-actions-minor-and-patch:
         applies-to: version-updates

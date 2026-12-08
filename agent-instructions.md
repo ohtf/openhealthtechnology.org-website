@@ -43,6 +43,7 @@ OHTF should read as principled and distinctive, not as a generic health tech con
 - `s/build` - build into `site/`.
 - `s/headshot <photo> <slug> [gravity]` - turn a supplied photo into an adviser headshot in `docs/assets/advisers/`.
 - `s/check-docs-nav` - fail on orphaned or missing nav pages.
+- `s/lint` - run every linter pinned in `requirements-dev.txt`: Markdown (`s/markdownlint`), REUSE licensing (`reuse lint`) and workflow security (`zizmor`); name some to run only those, for example `s/lint markdown`.
 - `s/markdownlint` - lint every tracked Markdown file with pymarkdown (from `requirements-dev.txt`), configured in `.pymarkdown.json`. Italics use underscores (`_text_`) and bold uses asterisks.
 
 ## Adding an adviser
@@ -58,7 +59,7 @@ Use this procedure for every adviser, in this order. Start only when Marcus conf
 
 ```sh
 s/check-docs-nav
-s/markdownlint
+s/lint
 s/build --strict
 ```
 

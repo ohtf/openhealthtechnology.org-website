@@ -28,7 +28,7 @@ It must not push to `main`, merge its own pull requests, force-push, change work
 python3 -m venv .venv
 ./.venv/bin/pip install -r requirements.txt -r requirements-dev.txt
 s/check-docs-nav
-s/markdownlint
+s/lint
 s/build --strict
 ```
 
@@ -81,7 +81,7 @@ Those belong in **Needs the maintainer**.
 
 - Make one coherent change, following the agent instructions and the relevant house-style standard. Write prose per house-style `writing.md`: British English, no em dashes, no hard-wrapped Markdown.
 - Update the roadmap in the same branch: tick the item `[x]` with today's date, or add the new items with the next unused `R` number. Never renumber or reuse an item code.
-- Validate with `s/check-docs-nav`, `s/markdownlint` and `s/build --strict`. For visual changes, render the built site at phone (390x844), tablet (768x1024) and desktop (1440x900) widths in light and dark schemes if a headless browser is available; if not, say so in the PR.
+- Validate with `s/check-docs-nav`, `s/lint` and `s/build --strict`. For visual changes, render the built site at phone (390x844), tablet (768x1024) and desktop (1440x900) widths in light and dark schemes if a headless browser is available; if not, say so in the PR.
 - Commit with a signed-off conventional commit (`git commit -s`) that names the item, for example `docs(projects): fix broken link on clincalc page (R7)`.
 - Push the `claude/nightly-...` branch and open a pull request. Open the description with a two- or three-line summary naming the roadmap item, and fold the detail (what changed, checks run, anything needing a decision) into `<details><summary>Details</summary>`.
 
