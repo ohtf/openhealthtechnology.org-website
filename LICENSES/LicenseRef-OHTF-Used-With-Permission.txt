@@ -1,0 +1,5 @@
+Used with permission
+
+Files under this identifier are published on openhealthtechnology.org with the permission of their copyright holders, who are named in REUSE.toml. They are not licensed for reuse. Do not copy, adapt or redistribute them without permission from the copyright holder.
+
+This covers the adviser headshots in docs/assets/advisers/, which are photographs of the people named on the Advisers page, published with their agreement, and the video thumbnails in docs/assets/videos/.
