@@ -68,4 +68,4 @@ Corrections and improvements are welcome: use the edit link on any page, or open
 
 ## Licence
 
-All content and code in this repository is licensed under [CC BY-SA 4.0](LICENSE), copyright Open Health Technology Foundation contributors, except the font files in `docs/assets/fonts/`, which are the Atkinson Hyperlegible Next and Mono Project Authors' work under the SIL Open Font License 1.1 (see the `OFL.txt` beside each). Third-party marks and project names belong to their respective owners.
+All content and code in this repository is licensed under [CC BY-SA 4.0](LICENSE), copyright Open Health Technology Foundation contributors, except the font files in `docs/assets/fonts/`, which are the Atkinson Hyperlegible Next and Mono Project Authors' work under the SIL Open Font License 1.1 (see the `OFL.txt` beside each). The adviser headshots in `docs/assets/advisers/` are used with permission and are not licensed for reuse. Licensing is declared in `REUSE.toml` and checked with `reuse lint`. Third-party marks and project names belong to their respective owners.

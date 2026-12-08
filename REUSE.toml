@@ -1,0 +1,22 @@
+version = 1
+
+# Content, code and scripts: CC BY-SA 4.0, as stated in README.md.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Open Health Technology Foundation contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Self-hosted Atkinson Hyperlegible fonts, with their OFL.txt beside each.
+[[annotations]]
+path = "docs/assets/fonts/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2020-2024 The Atkinson Hyperlegible Next and Mono Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
+
+# Adviser photographs are used with permission and are not reusable.
+[[annotations]]
+path = "docs/assets/advisers/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The photographers and the people pictured"
+SPDX-License-Identifier = "LicenseRef-OHTF-Adviser-Photo"
