@@ -26,4 +26,5 @@ jobs:
           python-version: "3.x"
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: s/markdownlint
+      - run: reuse lint
       - run: zensical build --clean --strict

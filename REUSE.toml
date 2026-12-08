@@ -1,0 +1,48 @@
+version = 1
+
+# Content, code and scripts: CC BY-SA 4.0, as stated in README.md.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Open Health Technology Foundation contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Self-hosted Atkinson Hyperlegible fonts, with their OFL.txt beside each.
+[[annotations]]
+path = "docs/assets/fonts/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2020-2024 The Atkinson Hyperlegible Next and Mono Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
+
+# Adviser photographs are used with permission and are not reusable.
+[[annotations]]
+path = "docs/assets/advisers/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The photographers and the people pictured"
+SPDX-License-Identifier = "LicenseRef-OHTF-Used-With-Permission"
+
+# Video thumbnails from Marcus Baw's YouTube channel, embedded with his approval.
+[[annotations]]
+path = "docs/assets/videos/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Marcus Baw"
+SPDX-License-Identifier = "LicenseRef-OHTF-Used-With-Permission"
+
+# Companies House's certificate of incorporation: Crown copyright.
+[[annotations]]
+path = "docs/transparency/documents/open-health-technology-cic-certificate-of-incorporation.pdf"
+precedence = "override"
+SPDX-FileCopyrightText = "Crown copyright"
+SPDX-License-Identifier = "OGL-UK-3.0"
+
+# The CIC36 is a Crown copyright form completed by OHTF; the Articles adapt the
+# CIC Regulator's Crown copyright model Articles with OHTF's own provisions.
+[[annotations]]
+path = [
+  "docs/transparency/documents/open-health-technology-cic-cic36-redacted.pdf",
+  "docs/transparency/documents/open-health-technology-cic-articles-of-association.pdf",
+  "docs/transparency/articles-of-association.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["Crown copyright", "Open Health Technology Foundation contributors"]
+SPDX-License-Identifier = "OGL-UK-3.0 AND CC-BY-SA-4.0"
