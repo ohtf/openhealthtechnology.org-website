@@ -4,7 +4,7 @@ Engineering and content work on the openhealthtechnology.org website. The schedu
 
 Legend: [x] done, [~] in progress, [ ] not started. Item codes (`R12`, and `HS-1` for house-style audit findings) are stable: never renumber or reuse them. Completed items are removed once done; search the Git history for an item's code to find the work.
 
-Codes already used: R1 to R10 and HS-1 to HS-3. The next new items are R11 and HS-4. Update this line whenever you add an item.
+Codes already used: R1 to R11 and HS-1 to HS-3. The next new items are R12 and HS-4. Update this line whenever you add an item.
 
 Last house-style audit: 2026-12-04
 
@@ -13,6 +13,7 @@ Last house-style audit: 2026-12-04
 Work the nightly agent may pick up, in priority order. Anyone may add items here; keep each one small enough to finish, validate and review in one pull request.
 
 - [ ] **R7 - Automate rendered-page and accessibility checks.** Agents check visual changes by hand at phone (390x844), tablet (768x1024) and desktop (1440x900) widths. Add `s/check-pages`, which builds the site, serves `site/` locally, and for each key page (home, a project page, Advisers, Transparency) and each width saves a full-page screenshot to the gitignored `.playwright-mcp/`, fails on horizontal overflow or console errors, and runs an axe-core accessibility scan that fails on serious or critical WCAG 2.2 AA violations. Use `playwright` and `axe-playwright-python` (which bundles axe-core) pinned in `requirements-dev.txt`, with the Chromium that `playwright install chromium` fetches for that pinned version; no npm. Fix or record what the first run finds. Document it in the README and the `s/` list, and use it from [spec/nightly.md](spec/nightly.md) for visual changes. Not in CI yet: decide that once it has proved stable.
+- [ ] **R11 - Fix the broken Green Book documentation link.** `s/check-links` (2026-12-09) found `https://pacharanero.github.io/greenbook/` returns 404. It is linked as "Documentation" in the Green Book entry on `docs/projects/candidates.md`. Check where the Greenbook documentation now lives (the repository README at `github.com/pacharanero/greenbook` should say), then update the link or remove it. Do not guess at an address.
 
 ## Needs the maintainer
 
