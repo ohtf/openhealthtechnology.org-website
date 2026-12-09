@@ -55,6 +55,10 @@ Use this procedure for every adviser, in this order. Start only when Marcus conf
 3. **Add them to the site.** Add an entry to the `advisers:` front matter of `docs/about/advisers.md` in alphabetical order of surname (ignoring titles such as Dr and Prof), with `ohtf_role` (their role with OHTF, such as "Technical adviser"; may be left out if none is given and they have a `core_teams` entry instead) and an optional `affiliation` (with an optional `affiliation_link` of `text` and `url` to link one word or phrase in it, such as the organisation or project name) (their main job or post elsewhere, shown first) (or `founders:` for OHTF's founders, who are listed first; their founder and adviser role is distinct from their role as directors), with `name`, `role` and `photo: assets/advisers/<slug>.jpg`. Use the name and role exactly as recorded in step 1.
 4. **Check and commit.** Run the checks below, inspect the Advisers page at phone, tablet and desktop widths in light and dark schemes, and commit with a message like `feat(about): add <name> as an adviser`.
 
+## Adding a press mention
+
+`docs/about/press.md` lists coverage of OHTF, newest first, under a heading for each year. Each entry is one paragraph: the publication date and outlet in bold, the headline linked to the original article, the author, and one neutral sentence saying what the piece covers and who is quoted. Use advisers' names as they appear on the Advisers page. Do not quote or restate the article's claims, plans or figures as OHTF's own; the link is the record. Check the link resolves before adding it, and add a dated line to the planning folder's `changelog.md`.
+
 ## Before Every Commit
 
 ```sh

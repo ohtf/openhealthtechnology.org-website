@@ -4,7 +4,7 @@ description: Foundation Projects, candidate projects and experimental projects a
 
 # Projects
 
-**Foundation Projects** live at [github.com/ohtf](https://github.com/ohtf), with named maintainers and OHTF's [governance](../governance/index.md). **[Candidate projects](candidates.md)** are public, open-source projects going through [onboarding](bring-a-project.md); until they join, each is governed by its original home. When a project joins, its repository transfers to github.com/ohtf and the old address redirects. **Partner projects** are open-source projects owned and governed elsewhere that OHTF works with and delivers for customers. **Experimental projects** are early work started within OHTF that is not yet ready for use.
+**Foundation Projects** live at [github.com/ohtf](https://github.com/ohtf), with named maintainers and OHTF's [governance](../governance/index.md). **[Candidate projects](candidates.md)** are public, open-source projects going through [onboarding](bring-a-project.md); until they join, each is governed by its original home. When a project joins, its repository transfers to github.com/ohtf and the old address redirects. **Partner projects** are open-source projects owned and governed elsewhere that OHTF works with and delivers for customers. **Experimental projects** are owned by OHTF but at an early, exploratory stage, ready for feedback, iteration, learning and research rather than production use.
 
 Each project's stage is defined in the [project lifecycle](../governance/project-lifecycle.md). Each Foundation Project has its own page with key facts, including its clinical safety and medical device position; see [why we publish so much](../transparency/why-we-publish.md).
 
@@ -66,7 +66,7 @@ Public, open-source projects proposed or invited to join OHTF and going through 
 
 ## Experimental projects
 
-Early work started within OHTF and not yet proposed as a Foundation Project. Experimental projects are not ready for use and may change completely or stop.
+Projects owned by OHTF at an early, exploratory stage, whether they started inside OHTF or elsewhere, and not yet proposed as Foundation Projects. They are ready for feedback, iteration, learning and research, not for production or clinical use, and may change completely or stop.
 
 ### Green Book
 
