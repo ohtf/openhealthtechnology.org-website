@@ -60,13 +60,19 @@ An open-source platform for managing clinical safety evidence: hazards, risk ass
 
 ## Candidate projects
 
-Public, open-source projects proposed or invited to join OHTF and going through onboarding: NHS Number for Rust, sct, GitEHR, anarchie, Green Book, Medical Markdown and Clinicians Who Code: The Opinionated Handbook.
+Public, open-source projects proposed or invited to join OHTF and going through onboarding: NHS Number for Rust, sct, GitEHR, anarchie, Medical Markdown and Clinicians Who Code: The Opinionated Handbook.
 
 [See the candidate projects](candidates.md)
 
 ## Experimental projects
 
 Early work started within OHTF and not yet proposed as a Foundation Project. Experimental projects are not ready for use and may change completely or stop.
+
+### Green Book
+
+A computable version of the UK routine childhood immunisation schedule, with an engine that evaluates a patient's FHIR vaccination history against it and reports whether they are up to date for their age. A proof of concept, not for clinical use.
+
+[Project page and key facts](greenbook.md) · [Documentation](https://ohtf.github.io/greenbook/) · [Source](https://github.com/ohtf/greenbook)
 
 ### opengrowth
 

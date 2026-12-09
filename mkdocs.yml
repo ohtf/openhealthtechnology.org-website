@@ -101,6 +101,7 @@ nav:
           - Turva: projects/turva.md
       - Candidate projects: projects/candidates.md
       - Experimental:
+          - Green Book: projects/greenbook.md
           - opengrowth: projects/opengrowth.md
           - Panic Button: projects/panic-button.md
       - Bring a project: projects/bring-a-project.md

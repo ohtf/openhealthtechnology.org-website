@@ -32,12 +32,6 @@ A complete openEHR clinical data repository, written in Rust, that uses Git-trac
 
 [Documentation](https://pacharanero.github.io/anarchie/) · [Source](https://github.com/pacharanero/anarchie)
 
-## Green Book
-
-The UK childhood immunisation schedule (Green Book chapter 11) is published as PDFs, and every system that needs it re-implements it by hand. This project provides a computable, versioned schedule and an engine that evaluates a patient's FHIR vaccination history against it, with a shared conformance suite across implementations.
-
-[Documentation](https://ohtf.github.io/greenbook/) · [Source](https://github.com/ohtf/greenbook)
-
 ## Medical Markdown
 
 An early-stage specification, with reference parsers, for writing free-text clinical notes in a lightweight Markdown-like syntax that can be parsed into structured, coded data using standard clinical headings.

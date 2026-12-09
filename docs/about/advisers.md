@@ -25,6 +25,8 @@ founders:
         page: projects/safety-md/
       - name: Panic Button
         page: projects/panic-button/
+      - name: Green Book
+        page: projects/greenbook/
       - name: opengrowth
         page: projects/opengrowth/
       - name: Turva
