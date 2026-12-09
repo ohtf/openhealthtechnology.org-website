@@ -36,7 +36,7 @@ A complete openEHR clinical data repository, written in Rust, that uses Git-trac
 
 The UK childhood immunisation schedule (Green Book chapter 11) is published as PDFs, and every system that needs it re-implements it by hand. This project provides a computable, versioned schedule and an engine that evaluates a patient's FHIR vaccination history against it, with a shared conformance suite across implementations.
 
-[Documentation](https://pacharanero.github.io/greenbook/) · [Source](https://github.com/pacharanero/greenbook)
+[Documentation](https://ohtf.github.io/greenbook/) · [Source](https://github.com/ohtf/greenbook)
 
 ## Medical Markdown
 

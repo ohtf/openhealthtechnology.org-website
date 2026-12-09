@@ -4,7 +4,7 @@ Engineering and content work on the openhealthtechnology.org website. The schedu
 
 Legend: [x] done, [~] in progress, [ ] not started. Item codes (`R12`, and `HS-1` for house-style audit findings) are stable: never renumber or reuse them. Completed items are removed once done; search the Git history for an item's code to find the work.
 
-Codes already used: R1 to R10 and HS-1 to HS-3. The next new items are R11 and HS-4. Update this line whenever you add an item.
+Codes already used: R1 to R11 and HS-1 to HS-3. The next new items are R12 and HS-4. Update this line whenever you add an item.
 
 Last house-style audit: 2026-12-04
 
