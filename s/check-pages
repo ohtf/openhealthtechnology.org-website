@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Build the site, serve site/ locally and check key pages at phone, tablet and
+# desktop widths in light and dark schemes: no horizontal overflow, no console
+# errors, and no serious or critical WCAG 2.2 AA violations (axe-core).
+# Full-page screenshots go to the gitignored .playwright-mcp/.
+#
+# Usage: s/check-pages [PAGE ...]   (home, project, advisers, transparency;
+#                                    all four if none are named)
+#
+# One-time setup, from the repo root:
+#   ./.venv/bin/pip install -r requirements-dev.txt
+#   ./.venv/bin/playwright install chromium
+#
+# Takes about a minute for all four pages. Not run in CI yet.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if [[ -x .venv/bin/python3 ]]; then PY=.venv/bin/python3; else PY=python3; fi
+
+if ! "$PY" -I -c 'import axe_playwright_python, playwright' 2>/dev/null; then
+  cat >&2 <<'EOF'
+playwright and axe-playwright-python are not installed. Set them up once:
+
+  ./.venv/bin/pip install -r requirements-dev.txt
+  ./.venv/bin/playwright install chromium
+
+then re-run s/check-pages.
+EOF
+  exit 1
+fi
+
+s/build --strict
+exec "$PY" -I s/check-pages.py site "$@"

@@ -50,7 +50,7 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | `docs/assets/advisers/` | Adviser headshots, made with `s/headshot`. |
 | `roadmap.md` | Engineering and content work on the site, with stable `R` item codes. |
 | `spec/nightly.md` | Runbook for the scheduled nightly agent. |
-| `s/` | Repeated tasks: `s/docs` (serve), `s/build` (build), `s/check-docs-nav` (nav orphan check), `s/lint` (all linters: Markdown, REUSE licensing and workflow security), `s/markdownlint` (Markdown lint only, configured in `.pymarkdown.json`), `s/check-links` (external link check), `s/headshot` (prepare an adviser photo), `s/brand-images` (regenerate the social preview image and PNG icons). |
+| `s/` | Repeated tasks: `s/docs` (serve), `s/build` (build), `s/check-docs-nav` (nav orphan check), `s/lint` (all linters: Markdown, REUSE licensing and workflow security), `s/markdownlint` (Markdown lint only, configured in `.pymarkdown.json`), `s/check-links` (external link check), `s/check-pages` (rendered-page and accessibility check at three widths in light and dark; name pages to check only those, and run `./.venv/bin/playwright install chromium` once), `s/headshot` (prepare an adviser photo), `s/brand-images` (regenerate the social preview image and PNG icons). |
 
 ## Checks
 
