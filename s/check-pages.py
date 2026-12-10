@@ -1,15 +1,25 @@
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
-"""Rendered-page and accessibility checks, run by s/check-pages."""
+"""Rendered-page and accessibility checks, run by s/check-pages.
 
+Serves the built site on a free local port and, for each page, width and
+colour scheme, saves a full-page screenshot and records any horizontal
+overflow, console error, or serious or critical axe-core violation.
+Identical problems found in several views are reported once.
+"""
+
+import argparse
 import functools
 import http.server
 import sys
 import threading
+from collections import defaultdict
+from contextlib import contextmanager
 from pathlib import Path
 
 from axe_playwright_python.sync_playwright import Axe
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError
+from playwright.sync_api import Page, sync_playwright
 
 PAGES = {
     "home": "/",
@@ -19,75 +29,102 @@ PAGES = {
 }
 WIDTHS = {"phone": (390, 844), "tablet": (768, 1024), "desktop": (1440, 900)}
 SCHEMES = ("light", "dark")
-BLOCKING = {"serious", "critical"}
-TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
-OUT = Path(".playwright-mcp")
+BLOCKING_IMPACTS = {"serious", "critical"}
+AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
+SCREENSHOTS = Path(".playwright-mcp")
 
 
-class Quiet(http.server.SimpleHTTPRequestHandler):
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 
-def main(site: str) -> int:
-    handler = functools.partial(Quiet, directory=site)
+@contextmanager
+def serve(directory: str):
+    """Serve directory on a free local port, yielding its base URL."""
+    handler = functools.partial(QuietHandler, directory=directory)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{server.server_address[1]}"
-    OUT.mkdir(exist_ok=True)
-    failures = []
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}"
+    finally:
+        server.shutdown()
+
+
+def check_page(page: Page, url: str, screenshot: Path, axe: Axe) -> list[str]:
+    """Load url in page and return the problems found."""
+    errors: list[str] = []
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.goto(url, wait_until="networkidle")
+    page.screenshot(path=str(screenshot), full_page=True)
+
+    problems = [f"console error: {error}" for error in errors]
+    overflow = page.evaluate(
+        "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+    )
+    if overflow > 0:
+        problems.append(f"horizontal overflow of {overflow}px")
+    for violation in axe.run(page, options={"runOnly": AXE_TAGS}).response["violations"]:
+        if violation["impact"] in BLOCKING_IMPACTS:
+            targets = "; ".join(str(node["target"]) for node in violation["nodes"][:3])
+            problems.append(
+                f"axe {violation['impact']} {violation['id']}: {violation['help']} ({targets})"
+            )
+    return problems
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("site", help="built site directory")
+    parser.add_argument("pages", nargs="*", metavar="PAGE",
+                        help=f"pages to check: {', '.join(PAGES)} (default: all)")
+    args = parser.parse_args()
+    unknown = [name for name in args.pages if name not in PAGES]
+    if unknown:
+        parser.error(f"unknown page {', '.join(unknown)}; choose from {', '.join(PAGES)}")
+    pages = {name: PAGES[name] for name in args.pages or PAGES}
+    views = len(WIDTHS) * len(SCHEMES)
+
+    # problem -> views (for example "phone dark") in which it was seen, per page
+    found: dict[tuple[str, str], list[str]] = defaultdict(list)
+    SCREENSHOTS.mkdir(exist_ok=True)
     axe = Axe()
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
+    with serve(args.site) as base, sync_playwright() as playwright:
+        try:
+            browser = playwright.chromium.launch()
+        except PlaywrightError as error:
+            if "Executable doesn't exist" not in str(error):
+                raise
+            print("Chromium for Playwright is not installed. Run once:\n\n"
+                  "  ./.venv/bin/playwright install chromium", file=sys.stderr)
+            return 1
         for scheme in SCHEMES:
-            for size_name, (w, h) in WIDTHS.items():
-                ctx = browser.new_context(
-                    viewport={"width": w, "height": h}, color_scheme=scheme
+            for width_name, (width, height) in WIDTHS.items():
+                context = browser.new_context(
+                    viewport={"width": width, "height": height}, color_scheme=scheme
                 )
-                for page_name, path in PAGES.items():
-                    label = f"{page_name} {size_name} {scheme}"
-                    page = ctx.new_page()
-                    errors = []
-                    page.on(
-                        "console",
-                        lambda m, e=errors: m.type == "error" and e.append(m.text),
-                    )
-                    page.on("pageerror", lambda x, e=errors: e.append(str(x)))
-                    page.goto(base + path, wait_until="networkidle")
-                    page.screenshot(
-                        path=str(OUT / f"{page_name}-{size_name}-{scheme}.png"),
-                        full_page=True,
-                    )
-                    over = page.evaluate(
-                        "document.documentElement.scrollWidth"
-                        " - document.documentElement.clientWidth"
-                    )
-                    if over > 0:
-                        failures.append(f"{label}: horizontal overflow of {over}px")
-                    failures += [f"{label}: console error: {e}" for e in errors]
-                    result = axe.run(page, options={"runOnly": TAGS})
-                    for v in result.response["violations"]:
-                        if v["impact"] in BLOCKING:
-                            targets = "; ".join(
-                                str(n["target"]) for n in v["nodes"][:3]
-                            )
-                            failures.append(
-                                f"{label}: axe {v['impact']} {v['id']}: "
-                                f"{v['help']} ({targets})"
-                            )
+                for page_name, path in pages.items():
+                    page = context.new_page()
+                    screenshot = SCREENSHOTS / f"{page_name}-{width_name}-{scheme}.png"
+                    for problem in check_page(page, base + path, screenshot, axe):
+                        found[(page_name, problem)].append(f"{width_name} {scheme}")
                     page.close()
-                ctx.close()
+                context.close()
         browser.close()
-    server.shutdown()
 
-    if failures:
-        print("\n".join(sorted(set(failures))), file=sys.stderr)
-        print(f"{len(set(failures))} problem(s)", file=sys.stderr)
-        return 1
-    print(f"checked {len(PAGES)} pages x {len(WIDTHS)} widths x {len(SCHEMES)} schemes: OK")
-    return 0
+    noun = "page" if len(pages) == 1 else "pages"
+    summary = f"{len(pages)} {noun} x {len(WIDTHS)} widths x {len(SCHEMES)} schemes"
+    if not found:
+        print(f"checked {summary}: OK")
+        return 0
+    for (page_name, problem), seen_in in sorted(found.items()):
+        where = "all views" if len(seen_in) == views else ", ".join(seen_in)
+        print(f"{page_name} ({where}): {problem}", file=sys.stderr)
+    print(f"checked {summary}: {len(found)} problem(s)", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main())
