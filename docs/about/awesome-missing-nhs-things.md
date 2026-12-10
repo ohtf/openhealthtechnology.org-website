@@ -4,9 +4,9 @@ description: Awesome Missing NHS Things, the public list of what NHS and UK heal
 
 # Awesome Missing NHS Things
 
-[Awesome Missing NHS Things](https://ohtf.github.io/awesome-missing-nhs-things/) is a public list of the software, APIs, open data, components and infrastructure that NHS and UK health and care work needs but doesn't have. Several of OHTF's projects started as entries on it.
+[Awesome Missing NHS Things](https://missing.openhealthtechnology.org/) is a public list of the software, APIs, open data, components and infrastructure that NHS and UK health and care work needs but doesn't have. Several of OHTF's projects started as entries on it.
 
-[Read the list](https://ohtf.github.io/awesome-missing-nhs-things/){ .md-button .md-button--primary } [Source](https://github.com/ohtf/awesome-missing-nhs-things){ .md-button }
+[Read the list](https://missing.openhealthtechnology.org/){ .md-button .md-button--primary } [Source](https://github.com/ohtf/awesome-missing-nhs-things){ .md-button }
 
 ## What it is
 
@@ -46,4 +46,4 @@ Most entries need more than open-source code. National bodies, royal colleges, r
 
 ## Contributing
 
-Suggestions, corrections and news that something now exists are welcome. The list's [contributing guide](https://ohtf.github.io/awesome-missing-nhs-things/contributing/) explains what belongs on it and how to propose an entry.
+Suggestions, corrections and news that something now exists are welcome. The list's [contributing guide](https://missing.openhealthtechnology.org/contributing/) explains what belongs on it and how to propose an entry.
