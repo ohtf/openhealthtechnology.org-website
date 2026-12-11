@@ -12,8 +12,6 @@ Last house-style audit: 2026-12-04
 
 Work the nightly agent may pick up, in priority order. Anyone may add items here; keep each one small enough to finish, validate and review in one pull request.
 
-- [ ] **R13 - Fix the code-block line anchors that fail the accessibility check.** `s/check-pages` (R7) finds a serious axe `link-name` violation on every project page with a code block (for example `docs/projects/clincalc.md`): the highlighter renders empty `#__codelineno-N-M` anchor links. Fix by turning off `anchor_linenums` in the code highlighting configuration, if Zensical lets `mkdocs.yml` do so without dropping its default Markdown extensions; otherwise find another way. Checked 2026-12-10 against Zensical 0.1.5: its defaults set `anchor_linenums: true` in `zensical/config.py`, and setting `markdown_extensions` in `mkdocs.yml` replaces the whole default list rather than merging, so a config-only fix means copying and maintaining every default extension. Then `s/check-pages` should pass.
-
 ## Needs the maintainer
 
 Items that need a decision, information from the planning material, or approval under the agent instructions. The nightly agent does not work on these.

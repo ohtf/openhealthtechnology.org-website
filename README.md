@@ -50,17 +50,18 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | `docs/assets/advisers/` | Adviser headshots, made with `s/headshot`. |
 | `roadmap.md` | Engineering and content work on the site, with stable `R` item codes. |
 | `spec/nightly.md` | Runbook for the scheduled nightly agent. |
-| `s/` | Repeated tasks: `s/docs` (serve), `s/build` (build), `s/check-docs-nav` (nav orphan check), `s/lint` (all linters: Markdown, REUSE licensing and workflow security), `s/markdownlint` (Markdown lint only, configured in `.pymarkdown.json`), `s/check-links` (external link check), `s/check-pages` (rendered-page and accessibility check at three widths in light and dark; name pages to check only those, and run `./.venv/bin/playwright install chromium` once), `s/headshot` (prepare an adviser photo), `s/brand-images` (regenerate the social preview image and PNG icons). |
+| `s/` | Repeated tasks: `s/docs` (serve), `s/build` (build), `s/check-docs-nav` (nav orphan check), `s/lint` (all linters: Markdown, REUSE licensing and workflow security), `s/markdownlint` (Markdown lint only, configured in `.pymarkdown.json`), `s/check-markdown-extensions` (Markdown extensions still match Zensical's defaults), `s/check-links` (external link check), `s/check-pages` (rendered-page and accessibility check at three widths in light and dark; name pages to check only those, and run `./.venv/bin/playwright install chromium` once), `s/headshot` (prepare an adviser photo), `s/brand-images` (regenerate the social preview image and PNG icons). |
 
 ## Checks
 
 ```sh
 s/check-docs-nav
 s/lint
+s/check-markdown-extensions
 s/build --strict
 ```
 
-CI runs all three on every pull request. `s/lint` runs pymarkdown, `reuse lint` and zizmor, pinned in `requirements-dev.txt`; CI runs zizmor as a separate job. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403, 429 and 999 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
+CI runs all four on every pull request. `s/check-markdown-extensions` checks that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from the deliberate `anchor_linenums: false`, so a Zensical upgrade that changes them fails instead of drifting. `s/lint` runs pymarkdown, `reuse lint` and zizmor, pinned in `requirements-dev.txt`; CI runs zizmor as a separate job. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403, 429 and 999 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
 
 ## Contributing
 
