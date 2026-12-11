@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Check that markdown_extensions in mkdocs.yml still equals the installed
+# Zensical's default Markdown extensions, apart from the one deliberate
+# change: pymdownx.highlight anchor_linenums is false, so code blocks carry no
+# empty line-number links (R13).
+#
+# Zensical replaces its defaults when mkdocs.yml sets markdown_extensions, so
+# the defaults are copied there. This check makes a Zensical upgrade that
+# changes those defaults fail CI instead of silently drifting. When it fails,
+# copy the new defaults from zensical/config.py (DEFAULT_MARKDOWN_EXTENSIONS)
+# into mkdocs.yml, keeping anchor_linenums: false.
+#
+# Usage: s/check-markdown-extensions [CONFIG]   (default: mkdocs.yml)
+#
+# Reads the configuration with Zensical's own loader and normaliser, which are
+# internal: if a Zensical upgrade renames them, this check fails loudly, which
+# is also the moment to re-check the copied list.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if [[ -x .venv/bin/python3 ]]; then PY=.venv/bin/python3; else PY=python3; fi
+
+if ! "$PY" -I -c 'import zensical.config' 2>/dev/null; then
+  cat >&2 <<'MSG'
+Zensical is not installed for this Python. Set up the docs venv once:
+
+  python3 -m venv .venv
+  ./.venv/bin/pip install -r requirements.txt
+
+then re-run s/check-markdown-extensions.
+MSG
+  exit 1
+fi
+
+exec "$PY" -I - "$@" <<'EOF'
+import copy
+import sys
+
+from zensical import config as zensical_config
+
+path = sys.argv[1] if len(sys.argv) > 1 else "mkdocs.yml"
+with open(path) as source:
+    site = zensical_config._yaml_load(source)
+if "markdown_extensions" not in site:
+    sys.exit(f"{path} sets no markdown_extensions; nothing to check")
+
+expected = copy.deepcopy(zensical_config.DEFAULT_MARKDOWN_EXTENSIONS)
+expected["pymdownx.highlight"]["anchor_linenums"] = False
+
+convert = zensical_config._convert_markdown_extensions
+want_order, want = convert(expected)
+have_order, have = convert(site["markdown_extensions"])
+
+problems = []
+for name in sorted(want.keys() - have.keys()):
+    problems.append(f"missing extension {name}: {want[name]}")
+for name in sorted(have.keys() - want.keys()):
+    problems.append(f"extension not in Zensical's defaults: {name}")
+for name in sorted(want.keys() & have.keys()):
+    if want[name] != have[name]:
+        problems.append(f"{name}: expected {want[name]}, found {have[name]}")
+if not problems and want_order != have_order:
+    problems.append(f"extension order differs; expected {want_order}")
+
+if problems:
+    print(f"{path} markdown_extensions no longer match Zensical's defaults "
+          "(apart from anchor_linenums: false):", file=sys.stderr)
+    print("\n".join(f"  {problem}" for problem in problems), file=sys.stderr)
+    sys.exit(1)
+print(f"{path} markdown_extensions match Zensical's defaults, "
+      "apart from anchor_linenums: false")
+EOF

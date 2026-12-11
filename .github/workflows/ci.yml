@@ -1,7 +1,9 @@
 # Checks every pull request and push: the nav has no orphaned or missing
-# pages, the linters pass (s/lint, pinned in requirements-dev.txt), and the
-# site builds. Deployment lives in docs.yml and runs on main
-# only, so these checks are what block a broken pull request.
+# pages, the linters pass (s/lint, pinned in requirements-dev.txt), the
+# Markdown extensions copied into mkdocs.yml still match Zensical's defaults
+# (s/check-markdown-extensions), and the site builds. Deployment lives in
+# docs.yml and runs on main only, so these checks are what block a broken pull
+# request.
 
 name: ci
 
@@ -27,6 +29,7 @@ jobs:
           python-version: "3.x"
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: s/lint markdown reuse
+      - run: s/check-markdown-extensions
       - run: zensical build --clean --strict
 
   # zizmor gets its own job, as house-style ci.md requires, so a workflow

@@ -81,7 +81,8 @@ extra:
 # Zensical replaces its default Markdown extensions when this key is set, so the
 # full default list (zensical/config.py, DEFAULT_MARKDOWN_EXTENSIONS) is copied
 # here with one change: pymdownx.highlight sets anchor_linenums to false, so code
-# blocks carry no empty line-number links (R13). Re-check it when upgrading Zensical.
+# blocks carry no empty line-number links (R13). s/check-markdown-extensions, run
+# in CI, fails if a Zensical upgrade changes the defaults this copy mirrors.
 markdown_extensions:
   - abbr
   - admonition
