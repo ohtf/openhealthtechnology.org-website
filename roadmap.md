@@ -6,7 +6,7 @@ Legend: [x] done, [~] in progress, [ ] not started. Item codes (`R12`, and `HS-1
 
 Codes already used: R1 to R13 and HS-1 to HS-3. The next new items are R14 and HS-4. Update this line whenever you add an item.
 
-Last house-style audit: 2026-12-04
+Last house-style audit: 2026-12-12
 
 ## Autonomous queue
 
@@ -24,6 +24,6 @@ Items that need a decision, information from the planning material, or approval 
 
 ## House-Style Audit
 
-Audit date: 2026-12-04. No open findings.
+Audit date: 2026-12-12. No open findings.
 
 Deliberate exceptions: linters are Python tools pinned in `requirements-dev.txt` and installed with pip (pymarkdown for Markdown linting instead of the npm markdownlint, and zizmor installed by pip instead of `taiki-e/install-action`), so the repository has one package ecosystem and the nightly agent never fetches unpinned tools (decided 2026-12-07); no `s/test` or `s/install` (a content site has no test suite or installable binary; `s/build --strict` and `s/check-docs-nav` are the checks); the CI badge and Quick start in the README already follow `repo-presentation.md`.
