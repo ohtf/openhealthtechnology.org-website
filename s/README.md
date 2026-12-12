@@ -1,0 +1,37 @@
+# Scripts
+
+Repeated tasks for this site. Run them from anywhere in the repository; each one starts by changing to the repository root. Each script's header comment has the details and any one-time setup.
+
+One-time setup for the build and the checks:
+
+```sh
+python3 -m venv .venv
+./.venv/bin/pip install -r requirements.txt -r requirements-dev.txt
+```
+
+## Build and preview
+
+| Script | What it does |
+| --- | --- |
+| `s/docs` | Serve the site locally with hot reload. |
+| `s/build` | Build the site into `site/`, exactly as CI does. Use `s/build --strict` before committing. |
+
+## Checks
+
+`s/check-docs-nav`, `s/lint`, `s/check-markdown-extensions` and `s/build --strict` run in CI on every pull request; run them before committing.
+
+| Script | What it does |
+| --- | --- |
+| `s/check-docs-nav` | Fail when a page under `docs/` is missing from the nav in `mkdocs.yml`, or the nav points at a page that does not exist. |
+| `s/lint` | Run the pinned linters: Markdown, REUSE licensing and zizmor workflow security. `s/lint markdown reuse` runs only those two. |
+| `s/markdownlint` | Markdown lint only, configured in `.pymarkdown.json`. `s/lint` calls it. |
+| `s/check-markdown-extensions` | Check that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from `anchor_linenums: false`. |
+| `s/check-pages` | Render key pages at phone, tablet and desktop widths in light and dark, and fail on overflow, console errors or serious accessibility problems. `s/check-pages home` checks one page. Needs `./.venv/bin/playwright install chromium` once; not in CI. `check-pages.py` is its helper, not a command. |
+| `s/check-links` | Request every external link and report those that fail twice. Needs the network, so it runs nightly rather than in CI. |
+
+## Assets
+
+| Script | What it does |
+| --- | --- |
+| `s/headshot` | Turn a supplied photo into a square, black-and-white adviser headshot with its metadata stripped: `s/headshot <photo> <slug> [gravity]`. |
+| `s/brand-images` | Regenerate the social preview card and the PNG icons from their sources. |
