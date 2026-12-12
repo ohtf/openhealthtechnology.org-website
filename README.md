@@ -33,6 +33,7 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | --- | --- |
 | `mkdocs.yml` | Site configuration and navigation. Every page must be in `nav:`. |
 | `docs/` | Page content in Markdown. |
+| `docs/membership.md` | Membership page, behind a feature flag until launch (roadmap R12): `mkdocs.yml` excludes it, and `s/preview-membership` serves the site with it. |
 | `docs/index.md` | Landing page. Hero copy lives in its `hero:` front matter. |
 | `docs/stylesheets/fonts.css` | Self-hosted Atkinson Hyperlegible Next (text) and Mono (code). `theme.font` is `false`, so pages make no request to Google Fonts. |
 | `docs/assets/fonts/` | The variable WOFF2 font files, each family with its `OFL.txt`. |

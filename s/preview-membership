@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Preview the site with the membership page switched on (roadmap R12). The
+# page is behind a feature flag: mkdocs.yml excludes docs/membership.md and
+# leaves its menu entry commented out, so the deployed site never contains it.
+# This writes .membership.yml (gitignored), a copy of mkdocs.yml with the
+# menu entry uncommented and the exclusion removed, and runs Zensical on it.
+#
+# Usage:
+#   s/preview-membership              serve with hot reload, via s/docs
+#   s/preview-membership build        strict build into site/, via s/build
+#
+# Extra arguments are passed on to s/docs or s/build. A preview build
+# overwrites site/; run s/build afterwards for the normal site.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+menu_entry='  # - Membership: membership.md'
+exclusion='exclude_docs: |'
+if ! grep -qF "$menu_entry" mkdocs.yml || ! grep -qxF "$exclusion" mkdocs.yml; then
+  echo >&2 "mkdocs.yml has no hidden membership page to preview: either it has"
+  echo >&2 "launched (R12 done, so use s/docs) or its flag lines have changed."
+  exit 1
+fi
+
+sed -e "s|^${menu_entry}  #.*\$|  - Membership: membership.md|" \
+  -e '/^exclude_docs: |$/,/^  membership\.md$/d' \
+  mkdocs.yml > .membership.yml
+
+if [[ ${1:-} == build ]]; then
+  shift
+  exec s/build --strict -f .membership.yml "$@"
+fi
+exec s/docs -f .membership.yml "$@"

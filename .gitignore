@@ -34,3 +34,6 @@ __pycache__/
 
 # Intentionally retained local-only work (see house-style private-workspace.md)
 /.private
+
+# Temporary config written by s/preview-membership (R12 feature flag).
+/.membership.yml

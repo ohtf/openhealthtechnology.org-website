@@ -15,6 +15,7 @@ python3 -m venv .venv
 | --- | --- |
 | `s/docs` | Serve the site locally with hot reload. |
 | `s/build` | Build the site into `site/`, exactly as CI does. Use `s/build --strict` before committing. |
+| `s/preview-membership` | Serve the site with the membership page and its menu entry switched on, which the deployed site leaves out until launch (R12). `s/preview-membership build` builds it instead. |
 
 ## Checks
 

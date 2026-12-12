@@ -120,6 +120,13 @@ markdown_extensions:
       custom_checkbox: true
   - pymdownx.tilde
 
+# R12 feature flag: the membership page and its menu entry (commented out
+# above) stay out of the deployed site until launch. s/preview-membership
+# serves or builds the site with both switched on. To launch, uncomment the
+# Membership menu entry and delete this exclude_docs setting.
+exclude_docs: |
+  membership.md
+
 plugins:
   - search
 
@@ -149,6 +156,7 @@ nav:
           - Panic Button: projects/panic-button.md
       - Bring a project: projects/bring-a-project.md
   - Services: services.md
+  # - Membership: membership.md  # R12: hidden until launch; see exclude_docs
   - Governance:
       - governance/index.md
       - Do-ocracy: governance/do-ocracy.md

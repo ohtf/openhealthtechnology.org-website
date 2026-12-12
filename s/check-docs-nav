@@ -14,6 +14,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 # Pages deliberately left out of the nav, one per line as "path # reason".
 EXCEPTIONS=(
+  "membership.md # R12: behind a feature flag until launch; see s/preview-membership"
 )
 
 status=0
