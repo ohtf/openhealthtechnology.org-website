@@ -7,8 +7,9 @@ description: Join the Open Health Technology Foundation as a paying member and s
   its menu entry commented out, so it is not in the deployed site. Preview it
   with s/preview-membership. Before launch, replace every [TBC] with wording
   the directors have approved (planning roadmap OPS-06), and point the Join
-  button at the forum's Discourse Subscriptions page once the forum has moved
-  to forum.openhealthtechnology.org (R10). See roadmap.md R12 for the launch
+  button (which links to "How to join" for now) at the forum's Discourse
+  Subscriptions page once the forum has moved to forum.openhealthtechnology.org
+  (R10). See roadmap.md R12 for the launch
   steps.
 -->
 
@@ -16,7 +17,7 @@ description: Join the Open Health Technology Foundation as a paying member and s
 
 OHTF membership is for people who build, buy or care about open-source health technology. Your subscription helps pay for the maintenance, security and safety work that keeps OHTF's open projects healthy, and gives you access to the members' area of the OHTF forum.
 
-[Join OHTF](#){ .md-button .md-button--primary } [Ask us a question](contact.md){ .md-button }
+[Join OHTF](#how-to-join){ .md-button .md-button--primary } [Ask us a question](contact.md){ .md-button }
 
 ## Who it is for
 
