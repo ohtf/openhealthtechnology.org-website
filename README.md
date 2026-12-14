@@ -47,7 +47,7 @@ It is not the planning or governance working repository for OHTF, and it holds n
 | `overrides/main.html` | Adds social preview tags and PNG icon links to every page. |
 | `overrides/home.html` | Landing-page template. |
 | `overrides/partials/source.html` | Header link to this repository, without the theme's GitHub star, fork and release counts (which call the GitHub API). |
-| `docs/about/advisers.md` | Advisers page. Each adviser (name with any title, role, photo) is an entry in its `advisers:` front matter, rendered by `overrides/advisers.html`. |
+| `docs/about/advisers.md` | Advisory Board page (still at `/about/advisers/`, which other sites link to). Each person (name with any title, role, photo) is an entry in its `founders:`, `chair:` or `advisers:` front matter, rendered by `overrides/advisers.html`. |
 | `docs/assets/advisers/` | Adviser headshots, made with `s/headshot`. |
 | `roadmap.md` | Engineering and content work on the site, with stable `R` item codes. |
 | `spec/nightly.md` | Runbook for the scheduled nightly agent. |

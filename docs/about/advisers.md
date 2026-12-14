@@ -1,10 +1,12 @@
 ---
 template: advisers.html
-description: The clinical, technical and specialist advisers to the Open Health Technology Foundation.
+description: The Advisory Board of the Open Health Technology Foundation, bringing clinical, technical and specialist expertise.
 # Each founder and adviser needs a name (including any title), an ohtf_role
 # (their role with OHTF, not their main job) and a photo made with s/headshot.
-# Founders stay in their set order. Keep advisers in alphabetical order of
-# surname, ignoring titles such as Dr and Prof.
+# Founders stay in their set order. chair holds the Chair of the Advisory
+# Board, shown on its own row between the founders and the members. Keep
+# advisers (the members) in alphabetical order of surname, ignoring titles
+# such as Dr and Prof.
 # affiliation (optional) is their main job or post elsewhere, shown first.
 # core_teams (optional) lists the projects (Foundation or partner) whose core team they
 # are on; each project page lists its core team too, so keep both in step.
@@ -37,6 +39,11 @@ founders:
     core_teams:
       - name: Turva
         page: projects/turva/
+chair:
+  - name: Prof Joe McDonald
+    affiliation: NHS psychiatrist and IT expert
+    ohtf_role: Chair of the Advisory Board
+    photo: assets/advisers/joe-mcdonald.jpg
 advisers:
   - name: Dr Lia Ali
     affiliation: Consultant psychiatrist
@@ -93,10 +100,6 @@ advisers:
     core_teams:
       - name: NHS Number
         page: projects/nhs-number/
-  - name: Prof Joe McDonald
-    ohtf_role: Organisational psychiatrist and NHS IT adviser
-    affiliation: NHS psychiatrist and IT expert
-    photo: assets/advisers/joe-mcdonald.jpg
   - name: Dr Akanimoh Osutuk
     ohtf_role: Artificial intelligence adviser
     affiliation: Paediatric trainee
@@ -137,8 +140,8 @@ advisers:
     photo: assets/advisers/theo-vararu.jpg
 ---
 
-# Advisers
+# Advisory Board
 
-OHTF's advisers bring clinical, technical and specialist expertise to the software we look after, so that it is built with the people who will rely on it. They advise OHTF and its maintainers; decisions stay with the directors and with each project's maintainers.
+OHTF's Advisory Board brings clinical, technical and specialist expertise to the software we look after, so that it is built with the people who will rely on it. Its members advise OHTF and its maintainers. The Advisory Board has no governance role: decisions stay with the directors and with each project's maintainers.
 
-OHTF's founders also serve as advisers. That role is separate from their position as directors of Open Health Technology CIC, which is set out under [governance](../governance/index.md#directors-and-members).
+OHTF's founders also sit on the Advisory Board. That role is separate from their position as directors of Open Health Technology CIC, which is set out under [governance](../governance/index.md#directors-and-members).
