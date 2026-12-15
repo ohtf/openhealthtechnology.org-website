@@ -35,9 +35,11 @@ OHTF is not only an alternative to other foundations. It is an alternative to th
 
 Innovation programmes often present commercialisation, start-ups and venture capital as the only sustainable routes for a good idea. We show how open-source health software can sustain itself through services, grants, membership and sponsorship, without closing the code.
 
-### Open source instead of an exit
+### Can't get investors interested? So what
 
-Venture and private-equity investment usually expects exclusivity and an exit, and that pushes software towards closed source. OHTF is a not-for-profit community interest company with open source written into its Articles. Projects stay open, and their legacy is measured in patients helped, not in a sale price.
+Venture capital judges health innovation on one test: return on investment. If a project doesn't make a return, it is dropped, however much good it does, and the usual price of investment is closed code and an exit.
+
+If you have an idea, care about people and their lives, and want technology to support their quality of life, [talk to us](../contact.md). By going straight to open-source developers, you may not need a commercial model at all. OHTF is a not-for-profit community interest company with open source written into its Articles: your project stays open, and its legacy is measured in lives helped, not in a sale price.
 
 ### In it for the long haul
 
