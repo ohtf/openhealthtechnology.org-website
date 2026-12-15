@@ -26,6 +26,10 @@ Help integrating Foundation Projects into your products and pathways, from the p
 
 Practical training for development teams and clinicians who code: using the projects, contributing to them, and documenting clinical safety close to the code.
 
+## Custodianship
+
+Some useful software outlives the organisation or funding that created it. OHTF can take it on and keep it maintained: research software whose grant has ended, or an app a charity funded but cannot look after itself. If you are writing a grant application, we can quote for long-term maintenance so you can include it from the start, and the code does not stop being looked after when the project does.
+
 ## How we work
 
 - **Open by default.** Fixes and improvements made during paid work go back into the open project, unless they are specific to your deployment.
