@@ -30,7 +30,7 @@ OHTF works the other way round. For every Foundation Project you can read the so
 
 ## What you pay for
 
-Our code is free, and it stays free. When an organisation pays OHTF, it pays for people and time: integration, training, clinical safety work, and a named team to call. We agree those prices in advance, so there are no surprise costs, and paid work never makes a Foundation Project less open. See the [open-source commitment](../governance/open-source-commitment.md) and our [services](../services.md).
+Our code is free, and it stays free. When an organisation pays OHTF, it pays for people and time: integration, training, clinical safety work, and a named team to call. We agree those prices in advance, so there are no surprise costs, and paid work never makes a Foundation Project less open. See the [open-source commitment](../governance/open-source-commitment.md) and our [services](../services/index.md).
 
 ## What we do not publish
 

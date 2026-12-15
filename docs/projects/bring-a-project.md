@@ -22,7 +22,7 @@ A good candidate is:
 - A shared [code of conduct](../community/code-of-conduct.md), [contribution terms](../community/dco.md) and [security reporting process](../community/security.md), so you do not have to write your own.
 - A copyright holder and contribution policy that can reassure contributors' employers.
 - Continuity: if a maintainer steps back, the project does not vanish with them.
-- Where it makes sense, a route to paid [hosting, support and training](../services.md) that funds maintenance.
+- Where it makes sense, a route to paid [hosting, support and training](../services/index.md) that funds maintenance.
 
 ## What OHTF asks of you
 

@@ -25,7 +25,7 @@ OHTF must not, directly or through anyone acting for it:
 
 ## What is still allowed
 
-OHTF can charge for [hosting, support, implementation and training](../services.md), and can start separate projects. What it cannot do is restrict rights in Foundation Project material, or present closed material as a version of a Foundation Project.
+OHTF can charge for [hosting, support, implementation and training](../services/index.md), and can start separate projects. What it cannot do is restrict rights in Foundation Project material, or present closed material as a version of a Foundation Project.
 
 ## Narrow exceptions
 

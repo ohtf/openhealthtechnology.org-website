@@ -155,7 +155,10 @@ nav:
           - opengrowth: projects/opengrowth.md
           - Panic Button: projects/panic-button.md
       - Bring a project: projects/bring-a-project.md
-  - Services: services.md
+  - Services:
+      - services/index.md
+      - A different way: services/a-different-way.md
+      - Development: services/development.md
   # - Membership: membership.md  # R12: hidden until launch; see exclude_docs
   - Governance:
       - governance/index.md

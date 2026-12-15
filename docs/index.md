@@ -109,7 +109,7 @@ Foundation Projects are maintained under [github.com/ohtf](https://github.com/oh
 
 ## Hosting, support and training
 
-Some health organisations need more than code: a hosted API, an assured deployment, support with a named contact, or training for their team. OHTF can provide these as paid services. The income pays for maintenance, and the underlying code stays open. [About OHTF services](services.md).
+Some health organisations need more than code: a hosted API, an assured deployment, support with a named contact, or training for their team. OHTF can provide these as paid services. The income pays for maintenance, and the underlying code stays open. [About OHTF services](services/index.md).
 
 ## Get involved
 
