@@ -4,7 +4,7 @@ site_description: A neutral, long-term home for open-source health technology.
 site_author: Open Health Technology Foundation contributors
 
 repo_url: https://github.com/ohtf/openhealthtechnology.org-website
-repo_name: ohtf/openhealthtechnology.org-website
+repo_name: Website source
 edit_uri: edit/main/docs/
 
 copyright: >-
@@ -58,6 +58,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/video.js
+  - javascripts/showcase.js
 
 extra:
   generator: false

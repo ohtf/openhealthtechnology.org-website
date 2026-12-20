@@ -5,36 +5,93 @@ description: A neutral, long-term home for open-source health technology.
 hide:
   - toc
 hero:
-  eyebrow: Open Health Technology Foundation
   title: A neutral, long-term home for open-source health software
   lead: >-
     OHTF stewards the open-source software that health care runs on:
     clinical terminology, NHS Number libraries, clinical calculators and
     observation charts. Open code, named maintainers, and an
     organisation that outlasts any one employer.
+  # The first action is the primary button, the second a secondary button,
+  # and any others plain text links.
   actions:
     - label: See the projects
       link: projects/
+    - label: Talk to us
+      link: contact/
     - label: Why OHTF exists
       link: about/why-ohtf/
-    - label: Join the mailing list
-      link: https://openhealthhub.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094
-  code:
-    alt: "A terminal session installing the nhs-number Python library and validating an NHS Number, which returns True."
-    caption: "nhs-number, an OHTF Foundation Project."
-    lines:
-      - prompt: "$"
-        input: "pip install nhs-number"
-      - prompt: "$"
-        input: "python"
-      - prompt: ">>>"
-        input: "import nhs_number"
-      - prompt: ">>>"
-        input: "nhs_number.is_valid(\"943 476 5919\")"
-      - output: "True"
-      - prompt: ">>>"
-        input: "nhs_number.is_valid(\"1234567890\")"
-      - output: "False"
+  # Real output from Foundation Projects, one per tab; a random tab opens on
+  # each visit. Copy each from the project page's "In action" section, never
+  # mock it up. A tab has either `lines` (a terminal; `alt` describes it) or
+  # an `image` (`src`, `alt`, `width`, `height`).
+  showcase:
+    - project: NHS Number
+      page: projects/nhs-number/
+      caption: Validating NHS Numbers with the nhs-number Python package.
+      alt: "A terminal session installing the nhs-number Python library and validating two NHS Numbers: the first returns True and the second False."
+      lines:
+        - prompt: "$"
+          input: "pip install nhs-number"
+        - prompt: ">>>"
+          input: "import nhs_number"
+        - prompt: ">>>"
+          input: "nhs_number.is_valid(\"943 476 5919\")"
+        - output: "True"
+        - prompt: ">>>"
+          input: "nhs_number.is_valid(\"1234567890\")"
+        - output: "False"
+    - project: clincalc
+      page: projects/clincalc/
+      caption: A CURB-65 score from clincalc, which cites Lim et al., Thorax 2003. Illustrative values, not patient data.
+      alt: "A Python session calculating a CURB-65 pneumonia severity score with clincalc for a 72-year-old with a respiratory rate of 32 and a blood pressure of 85 over 55. The result is 4."
+      lines:
+        - prompt: ">>>"
+          input: "import clincalc"
+        - prompt: ">>>"
+          input: "r = clincalc.calculate(\"curb65\", {"
+        - prompt: "..."
+          input: "  \"confusion\": False, \"urea_mmol_l\": 8,"
+        - prompt: "..."
+          input: "  \"respiratory_rate\": 32, \"age\": 72,"
+        - prompt: "..."
+          input: "  \"systolic_bp\": 85, \"diastolic_bp\": 55})"
+        - prompt: ">>>"
+          input: "r[\"result\"]"
+        - output: "4"
+    - project: Digital PEWS
+      page: projects/digital-pews/
+      caption: The Digital PEWS chart, showing demonstration data for a deteriorating child.
+      image:
+        src: assets/projects/digital-pews-chart.png
+        alt: "The Digital PEWS observation chart for a child aged 5 to 12. A red banner reads Emergency, PEWS 19, call 2222 immediately, above respiratory rate and oxygen saturation plotted against colour-coded scoring bands."
+        width: 1084
+        height: 945
+    - project: oct
+      page: projects/oct/
+      caption: A concept from oct, Open Clinical Terminology. Identifiers are short and safe to say aloud.
+      alt: "An oct concept: identifier r9j3jq, description Delusions of grandeur, in British English."
+      lines:
+        - output: "Identifier:   r9j3jq"
+        - output: "Description:  Delusions of grandeur   (en-GB)"
+# The band under the hero. The faces and the count come from the Advisory
+# Board page's front matter (docs/about/advisers.md); {count} in `board` is
+# replaced by the number of people on it.
+trust:
+  board: "An Advisory Board of {count} clinicians, technologists and specialists, chaired by Prof Joe McDonald."
+  board_link: about/advisers/
+  facts:
+    - title: A community interest company
+      text: Open Health Technology CIC, registered in England and Wales, company number 17544421.
+      link: transparency/
+      link_text: Our documents
+    - title: Open for good
+      text: Our Articles entrench the promise that a Foundation Project can never be closed.
+      link: governance/open-source-commitment/
+      link_text: The commitment
+    - title: Clinical safety in the open
+      text: Every Foundation Project states its Clinical Safety Officer, medical device position and safety documentation.
+      link: transparency/why-we-publish/
+      link_text: Why we publish
 ---
 
 <!-- The front-matter title is the share title used by overrides/main.html; this heading is the page's only visible H1, so md025 does not apply. -->
@@ -52,6 +109,39 @@ Software that health care depends on should be open, free from the control of an
 ## The gap OHTF fills
 
 Health technology has standards bodies, professional bodies, policy organisations and large general-purpose software foundations. None of them is a practical, health-specific home for the open-source software that working developers and clinicians actually depend on: libraries, terminology tools, clinical calculators and record systems. That software is too important to leave in someone's personal GitHub account, or in an employer's organisation that might disappear. [More on why OHTF exists](about/why-ohtf.md).
+
+## Projects
+
+**Foundation Projects** are maintained under [github.com/ohtf](https://github.com/ohtf). **Partner** projects are owned elsewhere and delivered with OHTF. **Candidates** are public, in active development and going through [project onboarding](projects/bring-a-project.md).
+
+<div class="ohtf-projects" markdown>
+
+| Project | What it does | Status |
+| --- | --- | --- |
+| [`oct` - Open Clinical Terminology](projects/oct.md) | An open, community-owned clinical terminology. | <span class="ohtf-tag ohtf-tag--foundation">Foundation Project</span> |
+| [NHS Number](projects/nhs-number.md) | Validate and normalise NHS Numbers in Python, JavaScript and Java. | <span class="ohtf-tag ohtf-tag--foundation">Foundation Project</span> |
+| [clincalc](projects/clincalc.md) | Open, auditable clinical calculators, each citing primary literature and tested against published vectors. | <span class="ohtf-tag ohtf-tag--foundation">Foundation Project</span> |
+| [Digital PEWS](projects/digital-pews.md) | A charting and scoring component for the National Paediatric Early Warning System, inside the patient record clinicians already use. | <span class="ohtf-tag ohtf-tag--foundation">Foundation Project</span> |
+| [SAFETY.md](projects/safety-md.md) | A repository-native convention, templates and agent skills for clinical safety documentation. | <span class="ohtf-tag ohtf-tag--foundation">Foundation Project</span> |
+| [Turva](projects/turva.md) | A clinical safety platform that keeps hazards, risk assessments and safety cases as versioned, auditable evidence. | <span class="ohtf-tag ohtf-tag--partner">Partner</span> |
+| [sct](projects/candidates.md#sct) | A local-first toolchain for SNOMED CT, the clinical terminology the NHS uses, with fast local queries. | <span class="ohtf-tag ohtf-tag--candidate">Candidate</span> |
+| [GitEHR](projects/candidates.md#gitehr) | A decentralised, multi-contributor electronic health record that uses Git as its storage layer. | <span class="ohtf-tag ohtf-tag--candidate">Candidate</span> |
+
+</div>
+
+[See all projects](projects/index.md){ .md-button }
+
+<div class="ohtf-panel" markdown>
+
+## Hosting, support and training
+
+Some health organisations need more than code: a hosted API, an assured deployment, support with a named contact, or training for their team. OHTF provides these as paid services, and the income pays for maintenance while the code stays open.
+
+Funding software that has to outlive its grant? We can quote for long-term custodianship, so maintenance is in the bid from the start.
+
+[About OHTF services](services/index.md){ .md-button .md-button--primary } [Talk to us](contact.md){ .md-button }
+
+</div>
 
 ## What OHTF looks after
 
@@ -81,40 +171,28 @@ OHTF accepts open-source projects that meet four tests:
 
 </div>
 
-## Projects
-
-Foundation Projects are maintained under [github.com/ohtf](https://github.com/ohtf). Partner projects are owned elsewhere and delivered with OHTF. Candidate projects are public, in active development and going through [project onboarding](projects/bring-a-project.md).
-
-| Project | What it does | Status |
-| --- | --- | --- |
-| [`oct` - Open Clinical Terminology](projects/oct.md) | An open, community-owned clinical terminology. | Foundation Project |
-| [NHS Number](projects/nhs-number.md) | Validate and normalise NHS Numbers in Python, JavaScript and Java. | Foundation Project |
-| [clincalc](projects/clincalc.md) | Open, auditable clinical calculators, each citing primary literature and tested against published vectors. | Foundation Project |
-| [Digital PEWS](projects/digital-pews.md) | A charting and scoring component for the National Paediatric Early Warning System, with SMART on FHIR. | Foundation Project |
-| [SAFETY.md](projects/safety-md.md) | A repository-native convention, templates and agent skills for clinical safety documentation. | Foundation Project |
-| [Turva](projects/turva.md) | A clinical safety platform that keeps hazards, risk assessments and safety cases as versioned, auditable evidence. | Partner project |
-| [sct](projects/candidates.md#sct) | A local-first SNOMED CT toolchain: from RF2 release to SQL, Parquet, Markdown and fast local queries. | Candidate |
-| [GitEHR](projects/candidates.md#gitehr) | A decentralised, multi-contributor electronic health record that uses Git as its storage layer. | Candidate |
-
-[See all projects](projects/index.md){ .md-button }
-
 ## How a project joins
 
 <ol class="ohtf-steps" markdown>
 <li markdown>**Propose it.** Open a discussion on GitHub describing the project, its users and who maintains it. [How to propose a project](projects/bring-a-project.md).</li>
 <li markdown>**Name the maintainers.** Every Foundation Project needs at least one named maintainer, a contribution path and a security contact.</li>
-<li markdown>**Adopt the basics.** An open licence, the [code of conduct](community/code-of-conduct.md), [DCO sign-off](community/dco.md) on contributions and a [security policy](community/security.md).</li>
+<li markdown>**Adopt the basics.** An open licence, the [code of conduct](community/code-of-conduct.md), a [security policy](community/security.md), and [DCO sign-off](community/dco.md): a line on each contribution confirming the contributor has the right to give it.</li>
 <li markdown>**Move it under OHTF.** The repository transfers to [github.com/ohtf](https://github.com/ohtf), with OHTF holding domains and trademarks where that protects the project's neutrality.</li>
 </ol>
 
-## Hosting, support and training
-
-Some health organisations need more than code: a hosted API, an assured deployment, support with a named contact, or training for their team. OHTF can provide these as paid services. The income pays for maintenance, and the underlying code stays open. [About OHTF services](services/index.md).
-
 ## Get involved
 
-- **Join the mailing list** for news about OHTF and its projects. It runs on the [Open Health Hub forum](https://openhealthhub.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094), where you can sign up and follow announcements.
 - **Use the projects** and report what breaks. Issues on GitHub are the fastest route.
 - **Contribute code or documentation.** Start with [contributing to OHTF projects](community/index.md).
 - **Bring a project** that needs a neutral, long-term home: [propose a project](projects/bring-a-project.md).
-- **Talk to us** about partnership, hosting or support: [contact OHTF](contact.md).
+- **Follow the news** on the mailing list, which runs on the [Open Health Hub forum](https://openhealthhub.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094).
+
+<div class="ohtf-closing" markdown>
+
+## Talk to us
+
+Bringing a project, planning a deployment, or writing maintenance into a grant? Email us.
+
+[hello@openhealthtechnology.org](mailto:hello@openhealthtechnology.org){ .md-button .md-button--primary } [Other ways to reach us](contact.md){ .md-button }
+
+</div>

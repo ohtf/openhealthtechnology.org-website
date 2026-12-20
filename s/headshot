@@ -14,7 +14,8 @@
 #   s/headshot ~/Downloads/IMG_1234.jpg jane-smith
 #   s/headshot ~/Downloads/tall-photo.png jane-smith north
 #
-# Writes docs/assets/advisers/<slug>.jpg. The crop is taken from the centre
+# Writes docs/assets/advisers/<slug>.jpg, and a 96px copy in
+# docs/assets/advisers/thumbs/ for the home page. The crop is taken from the centre
 # by default; pass "north" (or any ImageMagick gravity) when a tall photo
 # would otherwise cut off the top of someone's head. Check the result
 # before committing it.
@@ -51,7 +52,7 @@ fi
 output=docs/assets/advisers/$slug.jpg
 mkdir -p docs/assets/advisers
 
-exec magick "$input" \
+magick "$input" \
   -auto-orient \
   -background white -alpha remove -alpha off \
   -colorspace Gray \
@@ -65,3 +66,8 @@ exec magick "$input" \
   -interlace Plane \
   -quality 82 \
   "$output"
+
+# A small copy for the faces strip on the home page (overrides/home.html).
+mkdir -p docs/assets/advisers/thumbs
+exec magick "$output" -resize 96x96 -strip -interlace Plane -quality 80 \
+  "docs/assets/advisers/thumbs/$slug.jpg"

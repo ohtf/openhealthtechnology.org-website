@@ -6,8 +6,13 @@
   the hero renders under the tabs, the sidebars are hidden, and the page's
   own Markdown (docs/index.md) renders below the hero as normal content.
 
-  Hero copy lives in the `hero:` front matter of docs/index.md so it can be
-  edited without touching this template.
+  Hero copy, the project showcase and the trust band under the hero live in
+  the `hero:` and `trust:` front matter of docs/index.md, so they can be
+  edited without touching this template. The trust band's faces come from
+  the Advisory Board page's front matter (docs/about/advisers.md), using the
+  small copies s/headshot writes to docs/assets/advisers/thumbs/.
+  docs/javascripts/showcase.js turns the showcase into tabs; without
+  JavaScript only the first item shows.
 -#}
 {% extends "main.html" %}
 
@@ -19,33 +24,100 @@
     <div class="md-grid">
       <div class="ohtf-hero__inner">
         <div class="ohtf-hero__content">
-          {% if hero.eyebrow %}
-            <p class="ohtf-hero__eyebrow">{{ hero.eyebrow }}</p>
-          {% endif %}
           <h1 id="ohtf-hero-title">{{ hero.title }}</h1>
           <p class="ohtf-hero__lead">{{ hero.lead }}</p>
           <div class="ohtf-hero__actions">
             {% for action in hero.actions %}
               <a
                 href="{{ action.link | url }}"
-                class="md-button{% if loop.first %} md-button--primary{% endif %}"
+                class="{% if loop.index == 1 %}md-button md-button--primary{% elif loop.index == 2 %}md-button{% else %}ohtf-hero__link{% endif %}"
               >{{ action.label }}</a>
             {% endfor %}
           </div>
         </div>
-        <figure class="ohtf-hero__code">
-          <div class="ohtf-terminal" role="img" aria-label="{{ hero.code.alt | e }}">
-            <div class="ohtf-terminal__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
+        {% if hero.showcase %}
+          <div class="ohtf-showcase" data-ohtf-showcase>
+            <div class="ohtf-showcase__tabs" role="tablist" aria-label="OHTF projects in action">
+              {% for item in hero.showcase %}
+                <button
+                  type="button"
+                  role="tab"
+                  id="ohtf-showcase-tab-{{ loop.index }}"
+                  aria-controls="ohtf-showcase-panel-{{ loop.index }}"
+                  aria-selected="{{ 'true' if loop.first else 'false' }}"
+                  tabindex="{{ '0' if loop.first else '-1' }}"
+                >{{ item.project }}</button>
+              {% endfor %}
             </div>
-<pre class="ohtf-terminal__body" aria-hidden="true"><code>{% for line in hero.code.lines %}{% if line.prompt %}<span class="ohtf-terminal__prompt">{{ line.prompt }} </span>{{ line.input }}{% else %}<span class="ohtf-terminal__out">{{ line.output }}</span>{% endif %}
+            <div class="ohtf-showcase__panels">
+              {% for item in hero.showcase %}
+                <div
+                  class="ohtf-showcase__panel"
+                  role="tabpanel"
+                  id="ohtf-showcase-panel-{{ loop.index }}"
+                  aria-labelledby="ohtf-showcase-tab-{{ loop.index }}"
+                  {% if not loop.first %}data-inactive{% endif %}
+                >
+                  {% if item.image %}
+                    <img
+                      class="ohtf-showcase__image"
+                      src="{{ item.image.src | url }}"
+                      alt="{{ item.image.alt | e }}"
+                      width="{{ item.image.width }}"
+                      height="{{ item.image.height }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {% else %}
+                    <div class="ohtf-terminal" role="img" aria-label="{{ item.alt | e }}">
+<pre class="ohtf-terminal__body" aria-hidden="true"><code>{% for line in item.lines %}{% if line.prompt %}<span class="ohtf-terminal__prompt">{{ line.prompt }} </span>{{ line.input }}{% else %}<span class="ohtf-terminal__out">{{ line.output }}</span>{% endif %}
 {% endfor %}</code></pre>
+                    </div>
+                  {% endif %}
+                  <p class="ohtf-showcase__caption">
+                    {{ item.caption }} <a href="{{ item.page | url }}">About {{ item.project }}</a>
+                  </p>
+                </div>
+              {% endfor %}
+            </div>
           </div>
-          <figcaption>{{ hero.code.caption }}</figcaption>
-        </figure>
+        {% endif %}
       </div>
     </div>
   </section>
+  {% if page.meta.trust %}
+    {% set trust = page.meta.trust %}
+    {% set board = namespace(people=[]) %}
+    {% for item in nav.pages %}
+      {% if item.meta and item.meta.advisers %}
+        {% set board.people = (item.meta.founders or []) + (item.meta.chair or []) + item.meta.advisers %}
+      {% endif %}
+    {% endfor %}
+    <section class="ohtf-trust" aria-label="Who stands behind OHTF">
+      <div class="md-grid">
+        <div class="ohtf-trust__inner">
+          {% if board.people %}
+            <a class="ohtf-trust__board" href="{{ trust.board_link | url }}">
+              <span class="ohtf-trust__faces" aria-hidden="true">
+                {% for person in board.people %}
+                  <img src="{{ person.photo | replace('assets/advisers/', 'assets/advisers/thumbs/') | url }}" alt="" width="96" height="96" loading="lazy" decoding="async">
+                {% endfor %}
+              </span>
+              <span class="ohtf-trust__board-text">{{ trust.board | replace("{count}", board.people | length) }}</span>
+            </a>
+          {% endif %}
+          <dl class="ohtf-trust__facts">
+            {% for fact in trust.facts %}
+              <div>
+                <dt>{{ fact.title }}</dt>
+                <dd>{{ fact.text }} <a href="{{ fact.link | url }}">{{ fact.link_text }}</a></dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </div>
+      </div>
+    </section>
+  {% endif %}
 {% endblock %}
 
 {#- The navigation sidebar is kept, because on phones and tablets it is the
