@@ -4,7 +4,7 @@ Engineering and content work on the openhealthtechnology.org website. The schedu
 
 Legend: [x] done, [~] in progress, [ ] not started. Item codes (`R12`, and `HS-1` for house-style audit findings) are stable: never renumber or reuse them. Completed items are removed once done; search the Git history for an item's code to find the work.
 
-Codes already used: R1 to R14 and HS-1 to HS-4. The next new items are R15 and HS-5. Update this line whenever you add an item.
+Codes already used: R1 to R19 and HS-1 to HS-4. The next new items are R20 and HS-5. Update this line whenever you add an item.
 
 Last house-style audit: 2026-12-12
 
@@ -12,9 +12,16 @@ Last house-style audit: 2026-12-12
 
 Work the nightly agent may pick up, in priority order. Anyone may add items here; keep each one small enough to finish, validate and review in one pull request.
 
+- [ ] **R15 - Search discovery.** Check canonical URLs, distinct titles and summaries on the built site. Advertise the sitemap in `robots.txt`. Check the sitemap contains only public canonical pages and omit modification dates without reliable evidence. Preserve existing crawler policy.
+- [ ] **R16 - Structured data.** Add JSON-LD for the Foundation, website and breadcrumbs. Use one stable `Organization` identifier and the registered legal name from the footer. Describe software only from published project facts. Test that candidate and experimental projects never acquire Foundation Project status through markup.
+- [ ] **R17 - Markdown for readers and agents.** Generate a short `llms.txt` guide and linked Markdown versions of public pages with canonical URLs, absolute links and licence information. Include the rendered home page and project safety tables. Check legal wording and redactions against the published HTML. Exclude private material and the membership preview while R12 is behind its flag.
+- [ ] **R18 - Public content inventory.** Generate `content.json` from the same public pages as R17. Include title, summary, type, HTML and Markdown URLs and project status where published. Test coverage against the canonical sitemap and check for duplicate entries, broken links and excluded pages in CI.
+
 ## Needs the maintainer
 
 Items that need a decision, information from the planning material, or approval under the agent instructions. The nightly agent does not work on these.
+
+- [ ] **R19 - Search performance.** With the maintainer, verify `https://openhealthtechnology.org/` in Google Search Console and Bing Webmaster Tools, submit the sitemap and confirm acceptance. Record a private baseline for indexing, clicks and impressions. Compare equivalent 28-day periods. Keep credentials and search queries out of Git and get approval before any DNS change.
 
 - [ ] **R6 - Add the five listed advisers who have no profile.** On hold (2026-12-07). Tony Yates, Jon Hoeksma, Joel Parker Henderson, James Freed and William Lumb agreed informally to be listed, but none has yet confirmed by email or sent a photo. Add each one only after Marcus confirms both, following "Adding an adviser" in `agent-instructions.md`.
 - [ ] **R8 - Name the Turva customer.** Target: January 2027. Waiting on the customer's consent. The Turva page and the Projects page describe OHTF's first Turva customer only as "an NHS GP federation" (decided 2026-12-07). When Marcus confirms the customer is happy to be named, name it on `docs/projects/turva.md`, and update the matching rule in `agent-instructions.md`.
