@@ -12,11 +12,15 @@ The test we apply is simple: if a reasonable member of the public, a contributor
 
 ## Published documents
 
+<div class="ohtf-dated" markdown>
+
 | Document | Date | Notes |
 | --- | --- | --- |
 | [Certificate of incorporation](incorporation.md) | 27 October 2026 | Company number 17544421. |
 | [CIC36 community interest statement](incorporation.md) | 25 October 2026 | Signed declaration submitted to Companies House. Signatures and contact details redacted. |
 | [Articles of Association](articles-of-association.md) | 27 October 2026 | As registered on incorporation. Readable text and the filed PDF. |
+
+</div>
 
 ## What we publish
 

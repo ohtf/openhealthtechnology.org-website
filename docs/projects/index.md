@@ -6,47 +6,47 @@ description: Foundation Projects, candidate projects and experimental projects a
 
 **Foundation Projects** live at [github.com/ohtf](https://github.com/ohtf), with named maintainers and OHTF's [governance](../governance/index.md). **[Candidate projects](candidates.md)** are public, open-source projects going through [onboarding](bring-a-project.md); until they join, each is governed by its original home. When a project joins, its repository transfers to github.com/ohtf and the old address redirects. **Partner projects** are open-source projects owned and governed elsewhere that OHTF works with and delivers for customers. **Experimental projects** are owned by OHTF but at an early, exploratory stage, ready for feedback, iteration, learning and research rather than production use.
 
-Each project's stage is defined in the [project lifecycle](../governance/project-lifecycle.md). Each Foundation Project has its own page with key facts, including its clinical safety and medical device position; see [why we publish so much](../transparency/why-we-publish.md).
+Each project's stage is defined in the [project lifecycle](../governance/project-lifecycle.md). Every Foundation Project is currently **Incubating**: accepted and moving under OHTF, usable, but its interfaces and processes may still change. Each Foundation Project has its own page with key facts, including its clinical safety and medical device position; see [why we publish so much](../transparency/why-we-publish.md).
 
 ## Foundation Projects
 
 ### `oct` - Open Clinical Terminology
 
-An open, community-owned clinical terminology, developed clean-room from contributions by clinicians, developers and others. `oct` defines concept identifiers and internationalised descriptions; hierarchies are left to separate ontologies that reference `oct` identifiers.
+<span class="ohtf-tag">Incubating</span>
 
-**Status:** Incubating.
+An open, community-owned clinical terminology, developed clean-room from contributions by clinicians, developers and others. `oct` defines concept identifiers and internationalised descriptions; hierarchies are left to separate ontologies that reference `oct` identifiers.
 
 [Project page and key facts](oct.md) · [Website](https://openterminology.org/) · [Source](https://github.com/ohtf/oct)
 
 ### NHS Number
 
-Libraries that validate and normalise NHS Numbers, including the Scottish CHI and Northern Irish H&C ranges, with region checks: the `nhs-number` Python package, which also formats and generates numbers, `@ohtf/nhs-number-js` for JavaScript and TypeScript, and a prototype Java library. All three are tested against the same language-agnostic set of test vectors, which any port to another language can use to prove it gives the same answers.
+<span class="ohtf-tag">Incubating</span>
 
-**Status:** Incubating.
+Libraries that validate and normalise NHS Numbers, including the Scottish CHI and Northern Irish H&C ranges, with region checks: the `nhs-number` Python package, which also formats and generates numbers, `@ohtf/nhs-number-js` for JavaScript and TypeScript, and a prototype Java library. All three are tested against the same language-agnostic set of test vectors, which any port to another language can use to prove it gives the same answers.
 
 [Project page and key facts](nhs-number.md) · [Python documentation](https://ohtf.github.io/nhs-number-py/) · [Python source](https://github.com/ohtf/nhs-number-py) · [PyPI](https://pypi.org/project/nhs-number/) · [JavaScript source](https://github.com/ohtf/nhs-number-js) · [npm](https://www.npmjs.com/package/@ohtf/nhs-number-js) · [Java source](https://github.com/ohtf/nhs-number-java)
 
 ### clincalc
 
-Open, community-auditable clinical calculators. A single Rust engine computes every score, and every surface (command line, Python package, MCP tool, REST API, desktop and web interfaces) is driven from it, so a result is identical wherever it appears. Each calculator cites primary literature, is tested against published vectors and records its licence. It is published for software development, research, education and evaluation, not for making decisions about an individual patient's care on its own.
+<span class="ohtf-tag">Incubating</span>
 
-**Status:** Incubating.
+Open, community-auditable clinical calculators. A single Rust engine computes every score, and every surface (command line, Python package, MCP tool, REST API, desktop and web interfaces) is driven from it, so a result is identical wherever it appears. Each calculator cites primary literature, is tested against published vectors and records its licence. It is published for software development, research, education and evaluation, not for making decisions about an individual patient's care on its own.
 
 [Project page and key facts](clincalc.md) · [Documentation](https://ohtf.github.io/clincalc/) · [Source](https://github.com/ohtf/clincalc)
 
 ### Digital PEWS
 
-A charting and scoring component for the NHS National Paediatric Early Warning System (NPEWS) observation chart, built in plain HTML, CSS and JavaScript with no framework or build step, and integrating with electronic patient records through SMART on FHIR. It is a bounded component for a wider clinical system, not a complete EPR workflow. OHTF continues the project independently following the Royal College of Paediatrics and Child Health's indefinite pause of its PEWS work; existing attribution is retained. No clinically approved release has been designated; its clinical safety status is set out in the project's [`SAFETY.md`](https://github.com/ohtf/digital-pews/blob/main/SAFETY.md).
+<span class="ohtf-tag">Incubating</span>
 
-**Status:** Incubating.
+A charting and scoring component for the NHS National Paediatric Early Warning System (NPEWS) observation chart, built in plain HTML, CSS and JavaScript with no framework or build step, and integrating with electronic patient records through SMART on FHIR. It is a bounded component for a wider clinical system, not a complete EPR workflow. OHTF continues the project independently following the Royal College of Paediatrics and Child Health's indefinite pause of its PEWS work; existing attribution is retained. No clinically approved release has been designated; its clinical safety status is set out in the project's [`SAFETY.md`](https://github.com/ohtf/digital-pews/blob/main/SAFETY.md).
 
 [Project page and key facts](digital-pews.md) · [Demo](https://ohtf.github.io/digital-pews/demo) · [Source](https://github.com/ohtf/digital-pews)
 
 ### SAFETY.md
 
-A repository-native convention for clinical safety documentation, with a specification, starter templates, crosswalks to NHS DCB0129 and DCB0160, and user-invoked agent skills. A root `SAFETY.md` puts the information reviewers, Clinical Safety Officers and tools need next to the code, issues and releases that affect patient safety. The specification is a draft.
+<span class="ohtf-tag">Incubating</span>
 
-**Status:** Incubating.
+A repository-native convention for clinical safety documentation, with a specification, starter templates, crosswalks to NHS DCB0129 and DCB0160, and user-invoked agent skills. A root `SAFETY.md` puts the information reviewers, Clinical Safety Officers and tools need next to the code, issues and releases that affect patient safety. The specification is a draft.
 
 [Project page and key facts](safety-md.md) · [Specification](https://github.com/ohtf/SAFETY.md/blob/main/spec/specification.md) · [Source](https://github.com/ohtf/SAFETY.md)
 
