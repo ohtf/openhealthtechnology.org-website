@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
 #
-# Check search discovery on the built site (roadmap R15 and R16):
+# Check search and agent discovery on the built site (roadmap R15 to R18):
 #
 # - robots.txt advertises the sitemap;
 # - the sitemap lists every public page exactly once, each at its own
@@ -12,7 +12,10 @@
 # - every page's JSON-LD parses, uses only the Organization, WebSite,
 #   WebPage and BreadcrumbList types (so markup never describes a project,
 #   let alone gives it a status), names the legal entity shown in the
-#   footer, and has breadcrumbs that point at pages in the sitemap.
+#   footer, and has breadcrumbs that point at pages in the sitemap;
+# - every page has a Markdown copy that gives its web address, linked from
+#   the page's head; llms.txt lists exactly those copies and nothing
+#   excluded (R17); content.json lists every page once (R18).
 #
 # Usage: s/check-seo [SITE_DIR]   (default: site, after s/build)
 
@@ -107,6 +110,47 @@ for url in sorted(set(locs) & set(pages)):
             for crumb in item["itemListElement"]:
                 if "item" in crumb and crumb["item"] not in locs:
                     errors.append(f"{url}: breadcrumb points at {crumb['item']}, not in the sitemap")
+
+# Markdown copies and llms.txt (R17), and content.json (R18).
+for url in locs:
+    path = url.removeprefix(base)
+    if not (site / path / "index.md").is_file():
+        errors.append(f"{url}: no Markdown copy")
+    elif f"Web page: {url}." not in (site / path / "index.md").read_text():
+        errors.append(f"{url}: Markdown copy does not give its web address")
+    page = pages.get(url)
+    if page and f'type="text/markdown" href="./index.md"' not in page.read_text():
+        errors.append(f"{url}: no Markdown alternate link")
+llms = (site / "llms.txt").read_text() if (site / "llms.txt").exists() else ""
+llms_links = re.findall(r"\]\(<?([^)>]+)>?\)", llms)
+if not llms_links:
+    errors.append("llms.txt is missing or links to nothing")
+for link in llms_links:
+    if not link.startswith(base) or not (site / link.removeprefix(base)).is_file():
+        errors.append(f"llms.txt links to {link}, which the build does not contain")
+if sorted(llms_links) != sorted(url + "index.md" for url in locs):
+    errors.append("llms.txt does not list exactly the pages in the sitemap")
+for leftover in site.rglob("*.md"):
+    if "membership" in leftover.as_posix():
+        errors.append(f"excluded page published as Markdown: {leftover}")
+try:
+    inventory = json.loads((site / "content.json").read_text())["pages"]
+except (OSError, ValueError, KeyError) as exc:
+    errors.append(f"content.json is missing or invalid: {exc}")
+    inventory = []
+inventory_urls = [entry.get("url") for entry in inventory]
+if len(inventory_urls) != len(set(inventory_urls)):
+    errors.append("content.json lists a page more than once")
+if set(inventory_urls) != set(locs):
+    errors.append("content.json does not list exactly the pages in the sitemap")
+for entry in inventory:
+    for key in ("title", "summary", "type", "url", "markdown_url"):
+        if not entry.get(key):
+            errors.append(f"content.json: {entry.get('url')} has no {key}")
+    if entry.get("markdown_url") != f"{entry.get('url')}index.md":
+        errors.append(f"content.json: {entry.get('url')} has the wrong markdown_url")
+    if "Foundation Project" in entry.get("status", "") and entry.get("type") != "projects":
+        errors.append(f"content.json: {entry.get('url')} has a project status")
 
 for label, seen in (("title", titles), ("description", descriptions)):
     for value, urls in seen.items():

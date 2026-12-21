@@ -14,7 +14,8 @@ python3 -m venv .venv
 | Script | What it does |
 | --- | --- |
 | `s/docs` | Serve the site locally with hot reload. |
-| `s/build` | Build the site into `site/`, exactly as CI does. Use `s/build --strict` before committing. |
+| `s/build` | Build the site into `site/`, exactly as CI does, including the Markdown copies, `llms.txt` and `content.json`. Use `s/build --strict` before committing. |
+| `s/content-inventory` | Write `site/content.json`, the machine-readable list of public pages (R18). `s/build` runs it; you rarely need to. `llmstxt-preprocess.py` is a helper for the build, not a command: it adds each page's address and licence, and the home and Advisory Board template content, to the Markdown copies (R17). |
 | `s/preview-membership` | Serve the site with the membership page and its menu entry switched on, which the deployed site leaves out until launch (R12). `s/preview-membership build` builds it instead. |
 
 ## Checks
@@ -27,7 +28,7 @@ python3 -m venv .venv
 | `s/lint` | Run the pinned linters: Markdown, REUSE licensing and zizmor workflow security. `s/lint markdown reuse` runs only those two. |
 | `s/markdownlint` | Markdown lint only, configured in `.pymarkdown.json`. `s/lint` calls it. |
 | `s/check-markdown-extensions` | Check that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from `anchor_linenums: false`. |
-| `s/check-seo` | After a build, check search discovery: `robots.txt` advertises the sitemap, the sitemap lists exactly the public pages at their canonical URLs with no dates, titles and descriptions are present and distinct, and the JSON-LD parses, describes only the organisation, website, page and breadcrumbs, and matches the footer's legal name (R15, R16). |
+| `s/check-seo` | After a build, check search discovery: `robots.txt` advertises the sitemap, the sitemap lists exactly the public pages at their canonical URLs with no dates, titles and descriptions are present and distinct, the JSON-LD parses, describes only the organisation, website, page and breadcrumbs, and matches the footer's legal name, and every page has a Markdown copy listed once in `llms.txt` and `content.json`, with nothing excluded leaking in (R15 to R18). |
 | `s/check-pages` | Render key pages at phone, tablet and desktop widths in light and dark, and fail on overflow, console errors or serious accessibility problems. `s/check-pages home` checks one page. Needs `./.venv/bin/playwright install chromium` once; not in CI. `check-pages.py` is its helper, not a command. |
 | `s/check-links` | Request every external link and report those that fail twice. Needs the network, so it runs nightly rather than in CI. |
 

@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Write site/content.json, a machine-readable list of every public page
+# (roadmap R18): title, summary, type, HTML and Markdown addresses, and the
+# lifecycle status a project page publishes in its Key facts. It reads the
+# built site, so it covers the same pages as the sitemap and the Markdown
+# copies (R17). s/build runs it after every build; s/check-seo checks it.
+#
+# Usage: s/content-inventory [SITE_DIR]   (default: site)
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if [[ -x .venv/bin/python3 ]]; then PY=.venv/bin/python3; else PY=python3; fi
+
+exec "$PY" -I - "${1:-site}" <<'PY'
+import html
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+site = Path(sys.argv[1])
+ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+locs = [u.findtext("s:loc", namespaces=ns) for u in ET.parse(site / "sitemap.xml").findall("s:url", ns)]
+base = locs[0]
+
+pages = []
+for url in locs:
+    path = url.removeprefix(base)
+    text = (site / path / "index.html").read_text()
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))["@graph"]
+    webpage = next(item for item in graph if item.get("@type") == "WebPage")
+    entry = {
+        "title": webpage["name"],
+        "summary": webpage.get("description", ""),
+        "type": path.split("/", 1)[0] or "home",
+        "url": url,
+        "markdown_url": url + "index.md",
+    }
+    markdown = site / path / "index.md"
+    if markdown.exists():
+        status = re.findall(r"^\| Lifecycle status \| (.+?) \|$", markdown.read_text(), re.M)
+        if status:
+            # The first row is the page's own project; later rows (NHS
+            # Number's other languages) repeat it.
+            entry["status"] = re.sub(r"\[([^\]]+)\]\(<[^>]*>\)", r"\1", status[0])
+    pages.append(entry)
+
+inventory = {
+    "name": "Open Health Technology Foundation",
+    "url": base,
+    "licence": "CC BY-SA 4.0 unless a page says otherwise",
+    "pages": pages,
+}
+(site / "content.json").write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n")
+print(f"content.json: {len(pages)} pages", file=sys.stderr)
+PY

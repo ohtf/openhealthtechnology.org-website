@@ -145,6 +145,35 @@ exclude_docs: |
 
 plugins:
   - search
+  # Markdown copies of every page and an llms.txt guide to them, for readers
+  # and tools that want plain text (roadmap R17). s/llmstxt-preprocess.py
+  # adds each page's web address and licence, and the content the home and
+  # Advisory Board templates render.
+  - llmstxt:
+      preprocess: s/llmstxt-preprocess.py
+      markdown_description: >-
+        The Open Health Technology Foundation (OHTF) is a UK community
+        interest company that gives open-source health software a neutral,
+        long-term home. Each page below is a Markdown copy of a page on
+        openhealthtechnology.org; the HTML page is the authoritative version.
+        Site content is licensed CC BY-SA 4.0 unless a page says otherwise.
+        A Foundation Project is one whose repository OHTF holds; candidate,
+        partner and experimental projects are not Foundation Projects.
+      sections:
+        About OHTF:
+          - index.md
+          - about/*.md
+          - contact.md
+        Projects:
+          - projects/*.md
+        Services:
+          - services/*.md
+        Governance:
+          - governance/*.md
+        Community:
+          - community/*.md
+        Transparency:
+          - transparency/*.md
 
 nav:
   - Home: index.md
