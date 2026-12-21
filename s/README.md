@@ -19,7 +19,7 @@ python3 -m venv .venv
 
 ## Checks
 
-`s/check-docs-nav`, `s/lint`, `s/check-markdown-extensions` and `s/build --strict` run in CI on every pull request; run them before committing.
+`s/check-docs-nav`, `s/lint`, `s/check-markdown-extensions`, `s/build --strict` and `s/check-seo` run in CI on every pull request; run them before committing.
 
 | Script | What it does |
 | --- | --- |
@@ -27,6 +27,7 @@ python3 -m venv .venv
 | `s/lint` | Run the pinned linters: Markdown, REUSE licensing and zizmor workflow security. `s/lint markdown reuse` runs only those two. |
 | `s/markdownlint` | Markdown lint only, configured in `.pymarkdown.json`. `s/lint` calls it. |
 | `s/check-markdown-extensions` | Check that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from `anchor_linenums: false`. |
+| `s/check-seo` | After a build, check search discovery: `robots.txt` advertises the sitemap, the sitemap lists exactly the public pages at their canonical URLs with no dates, titles and descriptions are present and distinct, and the JSON-LD parses, describes only the organisation, website, page and breadcrumbs, and matches the footer's legal name (R15, R16). |
 | `s/check-pages` | Render key pages at phone, tablet and desktop widths in light and dark, and fail on overflow, console errors or serious accessibility problems. `s/check-pages home` checks one page. Needs `./.venv/bin/playwright install chromium` once; not in CI. `check-pages.py` is its helper, not a command. |
 | `s/check-links` | Request every external link and report those that fail twice. Needs the network, so it runs nightly rather than in CI. |
 
@@ -34,5 +35,5 @@ python3 -m venv .venv
 
 | Script | What it does |
 | --- | --- |
-| `s/headshot` | Turn a supplied photo into a square, black-and-white adviser headshot with its metadata stripped: `s/headshot <photo> <slug> [gravity]`. |
+| `s/headshot` | Turn a supplied photo into a square, black-and-white adviser headshot with its metadata stripped, plus the small copy the home page uses: `s/headshot <photo> <slug> [gravity]`. |
 | `s/brand-images` | Regenerate the social preview card and the PNG icons from their sources. |

@@ -65,6 +65,7 @@ Use this procedure for every adviser, in this order. Start only when Marcus conf
 s/check-docs-nav
 s/lint
 s/build --strict
+s/check-seo
 ```
 
 For visual changes, inspect the rendered site at phone (390x844), tablet (768x1024) and desktop (1440x900) widths, in light and dark schemes.

@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Every crawler may index the whole site, as before this file existed.
+# Changing crawler policy is a decision for the directors.
+User-agent: *
+Disallow:
+
+Sitemap: https://openhealthtechnology.org/sitemap.xml

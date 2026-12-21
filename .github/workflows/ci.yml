@@ -31,6 +31,7 @@ jobs:
       - run: s/lint markdown reuse
       - run: s/check-markdown-extensions
       - run: zensical build --clean --strict
+      - run: s/check-seo
 
   # zizmor gets its own job, as house-style ci.md requires, so a workflow
   # security finding is reported separately from content and licence checks.

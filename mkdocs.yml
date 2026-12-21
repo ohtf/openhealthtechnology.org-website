@@ -62,6 +62,21 @@ extra_javascript:
 
 extra:
   generator: false
+  # Facts about the company for the JSON-LD in overrides/main.html. Keep
+  # them matching the copyright footer above and the Companies House record;
+  # change legal_name when the change of name is registered (roadmap R9).
+  organization:
+    name: Open Health Technology Foundation
+    alternate_name: OHTF
+    legal_name: Open Health Technology CIC
+    company_number: "17544421"
+    founding_date: "2026-10-27"
+    email: hello@openhealthtechnology.org
+    address:
+      street: 5 Brooklands Road
+      locality: Sale
+      postcode: M33 3SD
+      country: GB
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ohtf

@@ -60,9 +60,10 @@ s/check-docs-nav
 s/lint
 s/check-markdown-extensions
 s/build --strict
+s/check-seo
 ```
 
-CI runs all four on every pull request. `s/check-markdown-extensions` checks that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from the deliberate `anchor_linenums: false`, so a Zensical upgrade that changes them fails instead of drifting. `s/lint` runs pymarkdown, `reuse lint` and zizmor, pinned in `requirements-dev.txt`; CI runs zizmor as a separate job. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403, 429 and 999 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
+CI runs all five on every pull request. `s/check-seo` checks the built site's search discovery: `robots.txt`, a sitemap of exactly the public pages at their canonical URLs, distinct titles and descriptions, and the JSON-LD (organisation, website, page and breadcrumbs only). `s/check-markdown-extensions` checks that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from the deliberate `anchor_linenums: false`, so a Zensical upgrade that changes them fails instead of drifting. `s/lint` runs pymarkdown, `reuse lint` and zizmor, pinned in `requirements-dev.txt`; CI runs zizmor as a separate job. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403, 429 and 999 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
 
 ## Contributing
 

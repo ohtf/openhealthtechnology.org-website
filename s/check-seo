@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Check search discovery on the built site (roadmap R15 and R16):
+#
+# - robots.txt advertises the sitemap;
+# - the sitemap lists every public page exactly once, each at its own
+#   canonical URL, with no 404 page, no membership preview and no
+#   modification dates (the build has no reliable evidence for them);
+# - every page has a title and a description, and no two pages share either;
+# - every page's JSON-LD parses, uses only the Organization, WebSite,
+#   WebPage and BreadcrumbList types (so markup never describes a project,
+#   let alone gives it a status), names the legal entity shown in the
+#   footer, and has breadcrumbs that point at pages in the sitemap.
+#
+# Usage: s/check-seo [SITE_DIR]   (default: site, after s/build)
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if [[ -x .venv/bin/python3 ]]; then PY=.venv/bin/python3; else PY=python3; fi
+
+exec "$PY" -I - "${1:-site}" <<'PY'
+import html
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+site = Path(sys.argv[1])
+base = "https://openhealthtechnology.org/"
+allowed_types = {"Organization", "WebSite", "WebPage", "BreadcrumbList"}
+errors = []
+
+robots = (site / "robots.txt").read_text() if (site / "robots.txt").exists() else ""
+if f"Sitemap: {base}sitemap.xml" not in robots.splitlines():
+    errors.append("robots.txt does not advertise the sitemap")
+
+ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+tree = ET.parse(site / "sitemap.xml")
+locs = [u.findtext("s:loc", namespaces=ns) for u in tree.findall("s:url", ns)]
+if tree.findall(".//s:lastmod", ns):
+    errors.append("sitemap has lastmod dates")
+if len(locs) != len(set(locs)):
+    errors.append("sitemap lists a URL more than once")
+for loc in locs:
+    if not loc.startswith(base) or "404" in loc or "membership" in loc:
+        errors.append(f"sitemap should not list {loc}")
+
+def page_url(path):
+    rel = path.parent.relative_to(site)
+    return base if rel == Path(".") else f"{base}{rel.as_posix()}/"
+
+
+pages = {
+    page_url(p): p
+    for p in site.rglob("index.html")
+    if p.relative_to(site).parts[0] not in ("assets", "search")
+}
+for url in sorted(set(pages) - set(locs)):
+    errors.append(f"page missing from sitemap: {url}")
+for url in sorted(set(locs) - set(pages)):
+    errors.append(f"sitemap URL has no page: {url}")
+
+titles, descriptions = {}, {}
+footer_name = None
+for url in sorted(set(locs) & set(pages)):
+    text = pages[url].read_text()
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)"', text)
+    if not canonical or canonical.group(1) != url:
+        errors.append(f"{url}: canonical is {canonical and canonical.group(1)}")
+    if re.search(r'<meta name="robots"[^>]*noindex', text):
+        errors.append(f"{url}: marked noindex but in the sitemap")
+    title = re.search(r"<title>(.*?)</title>", text, re.S)
+    title = html.unescape(title.group(1).strip()) if title else ""
+    desc = re.search(r'<meta name="description" content="([^"]*)"', text)
+    desc = html.unescape(desc.group(1)).strip() if desc else ""
+    if not title:
+        errors.append(f"{url}: no title")
+    if not desc:
+        errors.append(f"{url}: no description")
+    titles.setdefault(title, []).append(url)
+    descriptions.setdefault(desc, []).append(url)
+
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    if len(blocks) != 1:
+        errors.append(f"{url}: expected one JSON-LD block, found {len(blocks)}")
+        continue
+    try:
+        graph = json.loads(blocks[0])["@graph"]
+    except (ValueError, KeyError) as exc:
+        errors.append(f"{url}: JSON-LD does not parse: {exc}")
+        continue
+    types = {item.get("@type") for item in graph}
+    if types - allowed_types:
+        errors.append(f"{url}: unexpected JSON-LD types {sorted(types - allowed_types)}")
+    org = next((i for i in graph if i.get("@type") == "Organization"), {})
+    legal = org.get("legalName", "")
+    if not legal or legal not in html.unescape(text.split('class="md-copyright', 1)[-1]):
+        errors.append(f"{url}: Organization legalName {legal!r} is not the name in the footer")
+    for item in graph:
+        if item.get("@type") == "WebPage" and item.get("url") != url:
+            errors.append(f"{url}: WebPage url is {item.get('url')}")
+        if item.get("@type") == "BreadcrumbList":
+            for crumb in item["itemListElement"]:
+                if "item" in crumb and crumb["item"] not in locs:
+                    errors.append(f"{url}: breadcrumb points at {crumb['item']}, not in the sitemap")
+
+for label, seen in (("title", titles), ("description", descriptions)):
+    for value, urls in seen.items():
+        if value and len(urls) > 1:
+            errors.append(f"duplicate {label} {value!r}: {', '.join(urls)}")
+
+if errors:
+    print("\n".join(errors), file=sys.stderr)
+    sys.exit(1)
+print(f"seo OK: {len(locs)} pages")
+PY
