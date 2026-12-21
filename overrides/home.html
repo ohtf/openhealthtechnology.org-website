@@ -12,7 +12,8 @@
   the Advisory Board page's front matter (docs/about/advisers.md), using the
   small copies s/headshot writes to docs/assets/advisers/thumbs/.
   docs/javascripts/showcase.js turns the showcase into tabs; without
-  JavaScript only the first item shows.
+  JavaScript only the first item shows, and the empty tab bar keeps its
+  space so the page does not move when the script runs.
 -#}
 {% extends "main.html" %}
 
@@ -70,8 +71,7 @@
                     >
                   {% else %}
                     <div class="ohtf-terminal" role="img" aria-label="{{ item.alt | e }}">
-<pre class="ohtf-terminal__body" aria-hidden="true"><code>{% for line in item.lines %}{% if line.prompt %}<span class="ohtf-terminal__prompt">{{ line.prompt }} </span>{{ line.input }}{% else %}<span class="ohtf-terminal__out">{{ line.output }}</span>{% endif %}
-{% endfor %}</code></pre>
+<pre class="ohtf-terminal__body" aria-hidden="true"><code>{% for line in item.lines %}<span class="ohtf-terminal__line">{% if line.prompt %}<span class="ohtf-terminal__prompt">{{ line.prompt }} </span>{{ line.input }}{% else %}<span class="ohtf-terminal__out">{{ line.output }}</span>{% endif %}</span>{% endfor %}</code></pre>
                     </div>
                   {% endif %}
                   <p class="ohtf-showcase__caption">

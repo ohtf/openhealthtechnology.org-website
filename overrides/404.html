@@ -1,0 +1,20 @@
+{#-
+  SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+  SPDX-License-Identifier: CC-BY-SA-4.0
+
+  Page-not-found page, in place of the theme's bare "404 - Not found".
+-#}
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>Page not found</h1>
+  <p>There is nothing at this address. It may have moved, or a project may have been renamed: Muster is now <a href="{{ 'projects/panic-button/' | url }}">Panic Button</a>.</p>
+  <p>Try searching the site, or start from one of these:</p>
+  <ul>
+    <li><a href="{{ '.' | url }}">Home</a></li>
+    <li><a href="{{ 'projects/' | url }}">Projects</a></li>
+    <li><a href="{{ 'services/' | url }}">Services</a></li>
+    <li><a href="{{ 'contact/' | url }}">Contact</a></li>
+  </ul>
+  <p>If a link on this site brought you here, please <a href="https://github.com/ohtf/openhealthtechnology.org-website/issues">tell us</a>.</p>
+{% endblock %}

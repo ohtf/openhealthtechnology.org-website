@@ -60,15 +60,33 @@
 /* Keep running text to a comfortable line length, about 75 characters
    (an average Atkinson character is about 0.45em; the ch unit, set by the
    wider "0", would overshoot). Tables, grids and figures still use the
-   full content width. */
-.md-typeset > :is(p, ul, ol, dl, blockquote, h2, h3),
-.md-typeset .ohtf-panel > :is(p, h2),
-.md-typeset .ohtf-closing > :is(p, h2) {
+   full content width.
+   Only unclassed prose is capped, so classed components such as the
+   Advisory Board grid keep their own widths. */
+.md-typeset > :is(p, ul:not([class]), ol:not([class]), dl:not([class]), blockquote, h2, h3),
+.md-typeset ol.ohtf-steps,
+.md-typeset :is(.ohtf-panel, .ohtf-closing, .ohtf-split > div) > :is(p, h2, h3, ul:not([class])) {
   max-width: 34em;
 }
 
 .md-typeset :is(p, li, dd) {
   text-wrap: pretty;
+}
+
+/* Type scale for page content. The theme sets body text at 15px, tables at
+   12.8px and in-page buttons smaller than the text around them; the facts
+   readers come to check live in those tables. */
+.md-content__inner.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.75rem;
+}
+
+.md-typeset .md-button {
+  font-size: 0.8rem;
 }
 
 .md-copyright__highlight {
@@ -190,7 +208,7 @@
   text-decoration-color: #ffffff;
 }
 
-.ohtf-hero :is(.md-button, .ohtf-hero__link, a, button):focus-visible {
+.ohtf-hero :is(.md-button, .ohtf-hero__link, .ohtf-showcase__caption a):focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
@@ -208,15 +226,18 @@
 }
 
 .ohtf-showcase__tabs {
-  display: none;
+  display: flex;
+  flex-wrap: wrap;
+  /* Hidden but holding its space until showcase.js is ready, so the page
+     does not shift when the tabs appear. */
+  visibility: hidden;
   overflow-x: auto;
   border-bottom: 1px solid rgba(207, 219, 216, 0.15);
   scrollbar-width: none;
 }
 
 .ohtf-showcase.is-ready .ohtf-showcase__tabs {
-  display: flex;
-  flex-wrap: wrap;
+  visibility: visible;
 }
 
 .ohtf-showcase__tabs button {
@@ -243,6 +264,7 @@
 }
 
 .ohtf-showcase__tabs button:focus-visible {
+  outline: 3px solid #ffffff;
   outline-offset: -3px;
 }
 
@@ -262,10 +284,6 @@
 
 .ohtf-showcase__panel[data-inactive] {
   visibility: hidden;
-}
-
-.ohtf-showcase:not(.is-ready) .ohtf-showcase__panel[data-inactive] {
-  display: none;
 }
 
 .ohtf-showcase__panel > .ohtf-terminal {
@@ -301,6 +319,13 @@
   color: inherit;
   font-size: inherit;
   padding: 0;
+}
+
+.ohtf-terminal__line {
+  display: block;
+  /* A wrapped line indents under its code, not under the prompt. */
+  padding-left: 4ch;
+  text-indent: -4ch;
 }
 
 .ohtf-terminal__prompt {
@@ -362,7 +387,6 @@
     padding: 0.8rem 0.9rem 1rem;
     font-size: 0.64rem;
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
   }
 
   .ohtf-showcase__caption {
@@ -397,13 +421,16 @@
 
 .ohtf-trust__board {
   display: block;
+  align-self: start;
   color: inherit;
 }
 
 .ohtf-trust__faces {
   display: grid;
-  /* Eleven across keeps the current 22 in two even rows at every width. */
-  grid-template-columns: repeat(11, minmax(0, 1fr));
+  /* Always two rows, however many people there are. */
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 3px;
   margin-bottom: 0.9rem;
 }
@@ -473,41 +500,56 @@
   font-weight: 700;
 }
 
-.ohtf-home .md-typeset > :is(.ohtf-projects, .ohtf-criteria, .ohtf-panel, .ohtf-closing, ol.ohtf-steps) {
+.ohtf-home .md-typeset > :is(.ohtf-belief, .ohtf-projects, .ohtf-panel, .ohtf-join, .ohtf-closing) {
   max-width: 56rem;
 }
 
-/* Statement of belief directly under the hero. */
+/* Statement of belief directly under the hero: a pull quote between two
+   rules. */
 .md-typeset .ohtf-belief {
-  max-width: 34em;
-  margin: 2.5rem 0 1rem;
+  margin: 2.5rem 0 0;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--ohtf-surgical-green-20);
 }
 
 .md-typeset .ohtf-belief p {
+  max-width: 26em;
   margin: 0;
-  color: var(--md-typeset-a-color);
-  font-size: 1.25rem;
+  color: var(--ohtf-surgical-green);
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.35;
-  text-wrap: pretty;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-/* Project status tags. */
+[data-md-color-scheme="slate"] .md-typeset .ohtf-belief {
+  border-color: var(--ohtf-surgical-green-80);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ohtf-belief p {
+  color: var(--md-default-fg-color);
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .ohtf-belief p {
+    font-size: 1.2rem;
+  }
+}
+
+/* Project stage tags: outlined for a lifecycle stage, dashed for a
+   candidate that has not joined. */
 .md-typeset .ohtf-tag {
   display: inline-block;
-  padding: 0.1em 0.6em;
+  margin-right: 0.3em;
+  padding: 0.05em 0.55em;
   border: 1px solid var(--ohtf-surgical-green);
   border-radius: 0.2rem;
   color: var(--ohtf-surgical-green);
-  font-size: max(0.85em, 0.6rem);
+  font-size: 0.7rem;
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
-}
-
-.md-typeset .ohtf-tag--foundation {
-  background-color: var(--ohtf-surgical-green);
-  color: #ffffff;
 }
 
 .md-typeset .ohtf-tag--candidate {
@@ -519,22 +561,46 @@
   color: var(--ohtf-surgical-green-20);
 }
 
-[data-md-color-scheme="slate"] .md-typeset .ohtf-tag--foundation {
-  background-color: var(--ohtf-surgical-green-40);
-  color: var(--ohtf-surgical-green);
+.md-typeset .ohtf-projects h3 {
+  margin: 1.75rem 0 0.4rem;
+  font-size: 0.95rem;
 }
 
-/* Home projects table: a stacked list on phones. */
+.md-typeset .ohtf-projects h3 + p {
+  margin-top: 0;
+}
+
+/* The three project tables share column widths, so they line up. */
+@media screen and (min-width: 45em) {
+  .md-typeset .ohtf-projects table:not([class]) {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .md-typeset .ohtf-projects :is(th, td):nth-child(1) {
+    width: 24%;
+  }
+
+  .md-typeset .ohtf-projects :is(th, td):nth-child(3) {
+    width: 30%;
+  }
+}
+
+/* Tables that stack into one block per row on phones. docs/javascripts/
+   tables.js copies each column heading onto its cells as data-label, which
+   is shown above the cell; the first column is the row's title. */
 @media screen and (max-width: 44.984375em) {
-  .md-typeset .ohtf-projects :is(table, thead, tbody, tr, th, td) {
+  .md-typeset .ohtf-stack :is(table, thead, tbody, tr, th, td) {
     display: block;
   }
 
-  .md-typeset .ohtf-projects table {
+  .md-typeset .ohtf-stack table {
     border: 0;
+    font-size: 0.8rem;
   }
 
-  .md-typeset .ohtf-projects thead {
+  .md-typeset .ohtf-stack thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -542,22 +608,45 @@
     clip-path: inset(50%);
   }
 
-  .md-typeset .ohtf-projects tr {
-    padding: 0.8rem 0;
+  .md-typeset .ohtf-stack tr {
+    padding: 0.9rem 0;
     border-top: 1px solid var(--md-default-fg-color--lightest);
   }
 
-  .md-typeset .ohtf-projects td {
+  .md-typeset .ohtf-stack td {
     padding: 0 !important;
     border: 0 !important;
   }
 
-  .md-typeset .ohtf-projects td:first-child {
+  .md-typeset .ohtf-stack td:first-child {
+    font-size: 0.9rem;
     font-weight: 700;
   }
 
-  .md-typeset .ohtf-projects td + td {
-    margin-top: 0.3rem;
+  .md-typeset .ohtf-stack td + td {
+    margin-top: 0.45rem;
+  }
+
+  .md-typeset .ohtf-stack td + td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--md-default-fg-color--light);
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+}
+
+/* Two columns that stack on narrow screens. */
+.md-typeset .ohtf-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0 3rem;
+  align-items: start;
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .ohtf-split {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -577,6 +666,57 @@
   margin-top: 1.25rem;
 }
 
+/* The services list beside the offer: one link per row. */
+.md-typeset .ohtf-panel.ohtf-split > div:last-child {
+  padding-top: 1.25rem;
+}
+
+.md-typeset .ohtf-panel.ohtf-split ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .ohtf-panel.ohtf-split li {
+  margin: 0;
+  border-top: 1px solid var(--ohtf-surgical-green-20);
+}
+
+.md-typeset .ohtf-panel.ohtf-split li:last-child {
+  border-bottom: 1px solid var(--ohtf-surgical-green-20);
+}
+
+.md-typeset .ohtf-panel.ohtf-split li a {
+  display: block;
+  padding: 0.6rem 0;
+  font-weight: 700;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ohtf-panel.ohtf-split li {
+  border-color: var(--ohtf-surgical-green-80);
+}
+
+/* Bring a project: the four tests beside the four steps. */
+.md-typeset .ohtf-join .ohtf-join__steps-heading {
+  margin: 3rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+.md-typeset dl.ohtf-tests dt {
+  margin-top: 0.9rem;
+  font-weight: 700;
+}
+
+.md-typeset dl.ohtf-tests dd {
+  margin: 0.15rem 0 0;
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .ohtf-join .ohtf-join__steps-heading {
+    margin-top: 1.75rem;
+  }
+}
+
 /* Closing call to action: a green band that echoes the hero. */
 .md-typeset .ohtf-closing {
   margin: 3.5rem 0 1rem;
@@ -589,6 +729,29 @@
 .ohtf-home .md-typeset .ohtf-closing h2 {
   margin-top: 1.5rem;
   color: #ffffff;
+}
+
+.md-typeset .ohtf-closing .ohtf-closing__subhead {
+  margin: 2rem 0 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(207, 219, 216, 0.25);
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.md-typeset .ohtf-closing :is(li, p) strong {
+  color: #ffffff;
+}
+
+.md-typeset .ohtf-closing a:not(.md-button) {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--ohtf-surgical-green-40);
+}
+
+.md-typeset .ohtf-closing a:not(.md-button):focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .md-typeset .ohtf-closing .md-button--primary {
@@ -625,33 +788,6 @@
 
 .md-typeset p:has(> .md-button + .md-button) > .md-button {
   margin: 0;
-}
-
-/* Criteria list: two-column definition layout, not cards. */
-.md-typeset .ohtf-criteria {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem 2.5rem;
-}
-
-.md-typeset .ohtf-criteria dl {
-  margin: 0;
-}
-
-.md-typeset .ohtf-criteria dt {
-  margin-top: 1rem;
-  font-weight: 700;
-}
-
-.md-typeset .ohtf-criteria dd {
-  margin: 0.25rem 0 0;
-  color: var(--md-default-fg-color);
-}
-
-@media screen and (max-width: 44.984375em) {
-  .md-typeset .ohtf-criteria {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* Numbered "how it works" steps. */
@@ -722,7 +858,7 @@
    names so they outrank the theme's list rules. */
 .md-typeset ul.ohtf-advisers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
   gap: 1.75rem 1rem;
   margin: 2rem 0 0;
   padding: 0;

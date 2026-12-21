@@ -10,6 +10,8 @@ The short answer is that there are excellent organisations on every side of this
 
 ## The landscape
 
+<div class="ohtf-stack" markdown>
+
 | Organisation type | Examples | What they do well | Why it is not this job |
 | --- | --- | --- | --- |
 | General-purpose software foundations | Apache Software Foundation, Eclipse Foundation, Linux Foundation, CNCF | Proven governance and infrastructure for large open-source projects. | They can host a health project, but provide no health-specific identity, clinical safety awareness or peer group of related health projects. A health library hosted there has few related health projects around it. |
@@ -18,6 +20,8 @@ The short answer is that there are excellent organisations on every side of this
 | Health architecture and global goods initiatives | OpenHIE, Digital Square | Reference architectures for national health information exchange; curation and funding for global health software. | They describe and fund platforms, often for low- and middle-income settings. They do not host and maintain developer-facing software. |
 | UK health informatics communities | Apperta Foundation, BCS Health and Care | Open standards advocacy and professional community. | Platform-focused or professional-body-shaped, rather than a neutral home that holds and maintains independent code. |
 | Global and humanitarian health bodies | WHO, UN agencies | Policy, guidance and global health programmes. | Their mandate is global policy and programmes. Maintaining individual software projects is outside it. |
+
+</div>
 
 ## What OHTF adds
 

@@ -3,7 +3,9 @@
 //
 // The home page's project showcase (overrides/home.html) as accessible tabs,
 // following the WAI-ARIA tabs pattern: arrow keys, Home and End move between
-// tabs. A random tab opens on each visit, and nothing changes on its own.
+// tabs. A random tab opens on a visit's first view of the page; the tab the
+// reader chooses is remembered for the session, so Back returns to it.
+// Nothing changes on its own.
 // Without JavaScript the tabs stay hidden and only the first item shows.
 
 document$.subscribe(() => {
@@ -27,8 +29,19 @@ document$.subscribe(() => {
       }
     };
 
+    const remember = (index) => {
+      try {
+        sessionStorage.setItem("ohtf-showcase", String(index));
+      } catch {
+        // Storage can be unavailable (private modes); the tab is then random.
+      }
+    };
+
     tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(i, false));
+      tab.addEventListener("click", () => {
+        select(i, false);
+        remember(i);
+      });
       tab.addEventListener("keydown", (event) => {
         const last = tabs.length - 1;
         const next = {
@@ -40,11 +53,19 @@ document$.subscribe(() => {
         if (next !== undefined) {
           event.preventDefault();
           select(next, true);
+          remember(next);
         }
       });
     });
 
-    select(Math.floor(Math.random() * tabs.length), false);
+    let stored = null;
+    try {
+      stored = sessionStorage.getItem("ohtf-showcase");
+    } catch {
+      // As above.
+    }
+    const index = Number.parseInt(stored ?? "", 10);
+    select(index >= 0 && index < tabs.length ? index : Math.floor(Math.random() * tabs.length), false);
     showcase.classList.add("is-ready");
   }
 });

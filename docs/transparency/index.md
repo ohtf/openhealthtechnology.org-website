@@ -24,7 +24,7 @@ The test we apply is simple: if a reasonable member of the public, a contributor
 
 ## What we publish
 
-Companies House requires a CIC to file annual accounts, and the CIC Regulator requires an annual community interest report. We publish both here as well as filing them, and go further:
+Companies House requires a CIC to file annual accounts, and the CIC Regulator requires an annual community interest report. We publish each one here when we file it, and go further:
 
 - **Finances.** Income and where it comes from, what we spend it on, and how service income funds maintenance of the open projects.
 - **Operations.** For hosted services: availability, incidents and how they were resolved.
