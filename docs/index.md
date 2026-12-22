@@ -113,36 +113,36 @@ Health technology has standards bodies, professional bodies, policy organisation
 
 ## Projects
 
-Foundation Projects are maintained under [github.com/ohtf](https://github.com/ohtf). Each project's page sets out how far it is ready for clinical use, who its Clinical Safety Officer is and its medical device position.
-
 <div class="ohtf-stack ohtf-projects" markdown>
 
 ### Foundation Projects
 
-| Project | What it does | Stage |
-| --- | --- | --- |
-| [`oct` - Open Clinical Terminology](projects/oct.md) | An open, community-owned clinical terminology. | <span class="ohtf-tag">Incubating</span> Not yet ready for clinical systems. |
-| [NHS Number](projects/nhs-number.md) | Validate and normalise NHS Numbers in Python, JavaScript and Java. | <span class="ohtf-tag">Incubating</span> |
-| [clincalc](projects/clincalc.md) | Open, auditable clinical calculators, each citing primary literature and tested against published vectors. | <span class="ohtf-tag">Incubating</span> Not a finished medical device. |
-| [Digital PEWS](projects/digital-pews.md) | A charting and scoring component for the National Paediatric Early Warning System, inside the patient record clinicians already use. | <span class="ohtf-tag">Incubating</span> Not approved for direct patient care. |
-| [SAFETY.md](projects/safety-md.md) | A convention and templates for keeping clinical safety documentation next to the code. | <span class="ohtf-tag">Incubating</span> Draft specification. |
+You can explore the code and join the development of these projects at [github.com/ohtf](https://github.com/ohtf).
+
+| Project | What it does |
+| --- | --- |
+| [`oct` - Open Clinical Terminology](projects/oct.md) | Gives each clinical concept a short, permanent code. Clinicians can describe the same diagnosis in different languages while their records share one identifier. |
+| [NHS Number](projects/nhs-number.md) | Checks NHS Numbers in Python, JavaScript and Java. The Python library can also generate synthetic numbers so developers can test a form without using patient data. |
+| [clincalc](projects/clincalc.md) | Calculates clinical scores such as CURB-65 for pneumonia. You can trace each rule back to the original paper and see how the calculator performs on published examples. |
+| [Digital PEWS](projects/digital-pews.md) | Turns a child's observations into a National Paediatric Early Warning System chart inside the electronic patient record. The demo shows how breathing rate and oxygen levels change over 24 hours. |
+| [SAFETY.md](projects/safety-md.md) | Gives software teams a template for keeping clinical safety notes alongside the code. A developer and a Clinical Safety Officer can review a feature and its safety implications in the same pull request. |
 
 ### Partner project
 
-Owned and governed elsewhere, delivered with OHTF.
+The Turva team owns and governs the project. OHTF works with the team to deliver it for NHS organisations.
 
-| Project | What it does | Stage |
-| --- | --- | --- |
-| [Turva](projects/turva.md) | A clinical safety platform that keeps hazards, risk assessments and safety cases as versioned, auditable evidence. | <span class="ohtf-tag">Pre-release</span> Not yet for a safety case you rely on. |
+| Project | What it does |
+| --- | --- |
+| [Turva](projects/turva.md) | Helps Clinical Safety Officers build a safety case from their team's evidence. Turva records who changed each assessment and when, then generates the document from those records. |
 
 ### Candidates
 
 Public projects going through [onboarding](projects/bring-a-project.md), still governed by their original home.
 
-| Project | What it does | Stage |
-| --- | --- | --- |
-| [sct](projects/candidates.md#sct) | Tools for working with SNOMED CT, the clinical terminology the NHS uses, on your own machine. | <span class="ohtf-tag ohtf-tag--candidate">Candidate</span> |
-| [GitEHR](projects/candidates.md#gitehr) | A decentralised electronic health record that keeps its data and history in Git. | <span class="ohtf-tag ohtf-tag--candidate">Candidate</span> |
+| Project | What it does |
+| --- | --- |
+| [sct](projects/candidates.md#sct) | Turns a release of SNOMED CT, the clinical terminology the NHS uses, into a database you can search on your laptop. You can build a list of codes without running a terminology server. |
+| [GitEHR](projects/candidates.md#gitehr) | Stores an electronic health record as files in Git, the same tool developers use to track changes to software. Contributors can work offline and see who changed what in the record. |
 
 </div>
 

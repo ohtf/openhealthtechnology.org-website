@@ -537,8 +537,7 @@
   }
 }
 
-/* Project stage tags: outlined for a lifecycle stage, dashed for a
-   candidate that has not joined. */
+/* Lifecycle stages on the Projects page. */
 .md-typeset .ohtf-tag {
   display: inline-block;
   margin-right: 0.3em;
@@ -550,10 +549,6 @@
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
-}
-
-.md-typeset .ohtf-tag--candidate {
-  border-style: dashed;
 }
 
 [data-md-color-scheme="slate"] .md-typeset .ohtf-tag {
@@ -580,10 +575,6 @@
 
   .md-typeset .ohtf-projects :is(th, td):nth-child(1) {
     width: 24%;
-  }
-
-  .md-typeset .ohtf-projects :is(th, td):nth-child(3) {
-    width: 30%;
   }
 }
 
