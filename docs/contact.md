@@ -16,7 +16,7 @@ Partnerships, hosting and support, bringing a project to OHTF, press, or anythin
 
 ## News and updates
 
-To hear about OHTF and its projects, [join the mailing list](https://openhealthhub.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094) on the Open Health Hub forum.
+To hear about OHTF and its projects, [join the mailing list](https://forum.openhealthtechnology.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094) on the Open Health Hub forum.
 
 ## About a specific project
 
@@ -24,7 +24,7 @@ Open an issue on that project's repository. The [projects page](projects/index.m
 
 ## Proposing a project
 
-Read [bring a project](projects/bring-a-project.md), then post a new topic in the [OHTF category on Open Health Hub](https://openhealthhub.org/c/ohtf/64), or email us if you would rather talk privately first.
+Read [bring a project](projects/bring-a-project.md), then post a new topic in the [OHTF category on Open Health Hub](https://forum.openhealthtechnology.org/c/ohtf/64), or email us if you would rather talk privately first.
 
 ## Security vulnerabilities
 

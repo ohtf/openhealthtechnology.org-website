@@ -6,7 +6,7 @@ description: oct, the Open Clinical Terminology - an open, community-owned clini
 
 `oct` is an open, community-owned clinical terminology: a shared set of identifiers and descriptions for clinical concepts, built in the open from contributions by clinicians, developers and others, and free for anyone to use, change and share.
 
-[Read the documentation](https://openterminology.org/){ .md-button .md-button--primary } [Source](https://github.com/ohtf/oct){ .md-button } [Discussion](https://openhealthhub.org/c/oct/58){ .md-button }
+[Read the documentation](https://openterminology.org/){ .md-button .md-button--primary } [Source](https://github.com/ohtf/oct){ .md-button } [Discussion](https://forum.openhealthtechnology.org/c/oct/58){ .md-button }
 
 ## An open vocabulary for clinical records
 
@@ -41,7 +41,7 @@ Description:  Delusions of grandeur   (en-GB)
 | Clinical safety documentation | None yet |
 | Source | [github.com/ohtf/oct](https://github.com/ohtf/oct) |
 | Documentation | [openterminology.org](https://openterminology.org/) |
-| Discussion | [`oct` on Open Health Hub](https://openhealthhub.org/c/oct/58) |
+| Discussion | [`oct` on Open Health Hub](https://forum.openhealthtechnology.org/c/oct/58) |
 
 Why is all this public? See [why we publish so much](../transparency/why-we-publish.md).
 
@@ -53,4 +53,4 @@ The people who look after this project day to day:
 
 ## Get involved
 
-Discussion happens in the [`oct` category on Open Health Hub](https://openhealthhub.org/c/oct/58). Proposed changes to the terminology are made as pull requests to the [repository](https://github.com/ohtf/oct), and design decisions are open for discussion as RFCs.
+Discussion happens in the [`oct` category on Open Health Hub](https://forum.openhealthtechnology.org/c/oct/58). Proposed changes to the terminology are made as pull requests to the [repository](https://github.com/ohtf/oct), and design decisions are open for discussion as RFCs.

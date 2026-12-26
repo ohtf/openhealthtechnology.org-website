@@ -8,9 +8,8 @@ description: Join the Open Health Technology Foundation as a paying member and s
   with s/preview-membership. Before launch, replace every [TBC] with wording
   the directors have approved (planning roadmap OPS-06), and point the Join
   button (which links to "How to join" for now) at the forum's Discourse
-  Subscriptions page once the forum has moved to forum.openhealthtechnology.org
-  (R10). See roadmap.md R12 for the launch
-  steps.
+  Subscriptions page once subscriptions are ready. See roadmap.md R12 for
+  the launch steps.
 -->
 
 # Membership
@@ -27,7 +26,7 @@ OHTF membership is for people who build, buy or care about open-source health te
 
 ## What members get
 
-- Access to the members-only categories of the [OHTF forum](https://openhealthhub.org/c/ohtf/64).
+- Access to the members-only categories of the [OHTF forum](https://forum.openhealthtechnology.org/c/ohtf/64).
 - [TBC: the rest of the benefit package, once the directors have agreed it]
 
 ## Price

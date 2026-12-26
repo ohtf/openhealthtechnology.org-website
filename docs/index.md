@@ -223,6 +223,6 @@ Bringing a project, planning a deployment, or writing maintenance into a grant? 
 
 - **Use the projects** and report what breaks. Issues on GitHub are the fastest route.
 - **Contribute code or documentation.** Start with [contributing to OHTF projects](community/index.md).
-- **Follow the news** on the mailing list, which runs on the [Open Health Hub forum](https://openhealthhub.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094).
+- **Follow the news** on the mailing list, which runs on the [Open Health Hub forum](https://forum.openhealthtechnology.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094).
 
 </div>
