@@ -4,13 +4,18 @@ Engineering and content work on the openhealthtechnology.org website. The schedu
 
 Legend: [x] done, [~] in progress, [ ] not started. Item codes (`R12`, and `HS-1` for house-style audit findings) are stable: never renumber or reuse them. Completed items are removed once done; search the Git history for an item's code to find the work.
 
-Codes already used: R1 to R19 and HS-1 to HS-4. The next new items are R20 and HS-5. Update this line whenever you add an item.
+Codes already used: R1 to R23 and HS-1 to HS-4. The next new items are R24 and HS-5. Update this line whenever you add an item.
 
 Last house-style audit: 2026-12-12
 
 ## Autonomous queue
 
 Work the nightly agent may pick up, in priority order. Anyone may add items here; keep each one small enough to finish, validate and review in one pull request.
+
+- [ ] **R20 - Search for advisers by name.** Index the public profiles rendered by the Advisory Board template. Add a regression check that searching for “Joe McDonald” finds the board page. Check all published names against `search.json` without indexing private metadata.
+- [ ] **R21 - Contextual links.** Link to In the press from About and Contact. Check for other pages reachable only through navigation. Add links between project, governance, safety and transparency pages where they answer a reader’s next question.
+- [ ] **R22 - Software metadata.** Add [SoftwareSourceCode](https://schema.org/SoftwareSourceCode) JSON-LD to Foundation Project pages where applicable. Use only verified public facts about the repository, licence, languages and documentation. Extend `s/check-seo` to check these against the page and exclude candidate and experimental projects from this change.
+- [ ] **R23 - Performance and accessibility audit.** Check public pages for horizontal overflow at 320 and 390 px, layout shifts, image loading and accessible link names. Run axe in both colour schemes, inspect representative phone, tablet and desktop layouts, and record reproducible findings with URLs and measurements.
 
 - [x] **R15 - Search discovery.** Done 2026-12-21: `robots.txt` advertises the sitemap and keeps the existing allow-all policy; the home page title no longer repeats the site name; the sitemap already listed only the 35 public pages, without dates; `s/check-seo` checks all of this in CI. Original item: Check canonical URLs, distinct titles and summaries on the built site. Advertise the sitemap in `robots.txt`. Check the sitemap contains only public canonical pages and omit modification dates without reliable evidence. Preserve existing crawler policy.
 - [x] **R16 - Structured data.** Done 2026-12-21: `overrides/main.html` emits Organization (from `extra.organization` in `mkdocs.yml`, legal name as in the footer), WebSite, WebPage and BreadcrumbList JSON-LD. It describes no projects at all, so markup cannot give one a status; `s/check-seo` fails on any other type and on a legal name that differs from the footer. Software markup for Foundation Projects can follow if wanted, from each project's Key facts. Original item: Add JSON-LD for the Foundation, website and breadcrumbs. Use one stable `Organization` identifier and the registered legal name from the footer. Describe software only from published project facts. Test that candidate and experimental projects never acquire Foundation Project status through markup.
