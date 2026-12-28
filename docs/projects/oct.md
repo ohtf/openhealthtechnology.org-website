@@ -1,5 +1,11 @@
 ---
 description: oct, the Open Clinical Terminology - an open, community-owned clinical terminology that anyone can use without licence fees or restrictions.
+software:
+  - name: oct tooling
+    repository: oct
+    languages: [Python]
+    licences: [Apache-2.0]
+    documentation: https://openterminology.org/
 ---
 
 # `oct` - Open Clinical Terminology
@@ -36,6 +42,7 @@ Description:  Delusions of grandeur   (en-GB)
 | Lifecycle status | Foundation Project, [Incubating](../governance/project-lifecycle.md) |
 | Maturity | Early. The identifier scheme and design principles are specified; the terminology content is at an early stage and not yet ready for use in clinical systems. |
 | Licence | Software: Apache-2.0. Terminology content and documentation: CC BY 4.0. |
+| Tooling language | Python |
 | Clinical Safety Officer | Not applicable at this stage; required before any clinical deployment of a system using `oct` |
 | Medical device | No assessment recorded. A terminology is a vocabulary, not software with a medical purpose; any system that uses it carries its own obligations. |
 | Clinical safety documentation | None yet |

@@ -28,7 +28,7 @@ python3 -m venv .venv
 | `s/lint` | Run the pinned linters: Markdown, REUSE licensing and zizmor workflow security. `s/lint markdown reuse` runs only those two. |
 | `s/markdownlint` | Markdown lint only, configured in `.pymarkdown.json`. `s/lint` calls it. |
 | `s/check-markdown-extensions` | Check that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from `anchor_linenums: false`. |
-| `s/check-seo` | After a build, check search discovery: `robots.txt` advertises the sitemap, the sitemap lists exactly the public pages at their canonical URLs with no dates, titles and descriptions are present and distinct, the JSON-LD parses, describes only the organisation, website, page and breadcrumbs, and matches the footer's legal name, and every page has a Markdown copy listed once in `llms.txt` and `content.json`, with nothing excluded leaking in (R15 to R18). |
+| `s/check-seo` | Check the public sitemap, titles, descriptions, canonical URLs, board search results, Markdown copies, `llms.txt` and `content.json`. Check JSON-LD against the legal footer and the Key facts for each Foundation Project implementation. Reject software records on other pages. |
 | `s/check-pages` | Render key pages at phone, tablet and desktop widths in light and dark, and fail on overflow, console errors or serious accessibility problems. `s/check-pages home` checks one page. Needs `./.venv/bin/playwright install chromium` once; not in CI. `check-pages.py` is its helper, not a command. |
 | `s/check-links` | Request every external link and report those that fail twice. Needs the network, so it runs nightly rather than in CI. |
 

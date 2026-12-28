@@ -63,7 +63,11 @@ s/build --strict
 s/check-seo
 ```
 
-CI runs all five on every pull request. `s/check-seo` checks the built site's search discovery: `robots.txt`, a sitemap of exactly the public pages at their canonical URLs, distinct titles and descriptions, the JSON-LD (organisation, website, page and breadcrumbs only), and that every page has a Markdown copy listed in `llms.txt` and `content.json`. The build writes those Markdown copies and `llms.txt` with Zensical's `llmstxt` plugin, and `content.json` with `s/content-inventory`. `s/check-markdown-extensions` checks that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from the deliberate `anchor_linenums: false`, so a Zensical upgrade that changes them fails instead of drifting. `s/lint` runs pymarkdown, `reuse lint` and zizmor, pinned in `requirements-dev.txt`; CI runs zizmor as a separate job. `s/check-links` requests every external link in `docs/`, `overrides/` and `mkdocs.yml` and exits non-zero for any that fail twice; 403, 429 and 999 responses are listed as "could not check". It needs the network, so it runs nightly rather than in CI. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
+CI runs all five checks on every pull request. Pushes to `main` that touch the site deploy automatically via `.github/workflows/docs.yml`.
+
+`s/check-seo` checks the sitemap, canonical URLs, board search results and JSON-LD. Foundation Project pages that describe software have one `software` entry in their front matter per implementation, in Key facts order. The check compares each entry with the public table and rejects software records outside the approved pages. It also checks that each page has a Markdown copy listed in `llms.txt` and `content.json`.
+
+`s/check-markdown-extensions` checks the copied Zensical defaults, apart from the deliberate `anchor_linenums: false`. `s/lint` runs pymarkdown, `reuse lint` and zizmor, pinned in `requirements-dev.txt`. CI runs zizmor as a separate job. See the [scripts guide](s/README.md) for the browser and nightly link checks.
 
 ## Contributing
 

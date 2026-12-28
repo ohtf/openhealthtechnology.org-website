@@ -1,5 +1,11 @@
 ---
 description: Digital PEWS, the open-source National Paediatric Early Warning System chart component, and OHTF's integration, training and support services for NHS organisations.
+software:
+  - name: Digital PEWS
+    repository: digital-pews
+    languages: [JavaScript]
+    licences: [LGPL-3.0-or-later]
+    documentation: https://ohtf.github.io/digital-pews/
 ---
 
 # Digital PEWS
@@ -49,6 +55,9 @@ Digital PEWS is one open, inspectable implementation of the chart that any EPR c
 | Medical device | Intended-purpose and classification assessment not yet completed |
 | Clinical safety documentation | [`SAFETY.md`](https://github.com/ohtf/digital-pews/blob/main/SAFETY.md): initial hazard identification, transferred controls and known gaps |
 | Standards | NHS NPEWS observation chart, FHIR R4, SMART on FHIR |
+| Programming language | JavaScript |
+| Source | [github.com/ohtf/digital-pews](https://github.com/ohtf/digital-pews) |
+| Documentation | [ohtf.github.io/digital-pews](https://ohtf.github.io/digital-pews/) |
 | Contact | [pews@openhealthtechnology.org](mailto:pews@openhealthtechnology.org) |
 
 Why is all this public? See [why we publish so much](../transparency/why-we-publish.md).

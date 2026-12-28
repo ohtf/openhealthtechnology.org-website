@@ -10,10 +10,7 @@
 #   canonical URL, with no 404 page, no membership preview and no
 #   modification dates (the build has no reliable evidence for them);
 # - every page has a title and a description, and no two pages share either;
-# - every page's JSON-LD parses, uses only the Organization, WebSite,
-#   WebPage and BreadcrumbList types (so markup never describes a project,
-#   let alone gives it a status), names the legal entity shown in the
-#   footer, and has breadcrumbs that point at pages in the sitemap;
+# - JSON-LD matches the footer, breadcrumbs and published software facts;
 # - every page has a Markdown copy that gives its web address, linked from
 #   the page's head; llms.txt lists exactly those copies and nothing
 #   excluded (R17); content.json lists every page once (R18).
@@ -35,8 +32,56 @@ from pathlib import Path
 
 site = Path(sys.argv[1])
 base = "https://openhealthtechnology.org/"
-allowed_types = {"Organization", "WebSite", "WebPage", "BreadcrumbList"}
+allowed_types = {"Organization", "WebSite", "WebPage", "BreadcrumbList", "SoftwareSourceCode"}
+# Explicit opt-in: a GitHub address alone does not make a Foundation Project.
+# SAFETY.md describes a convention, not a software package.
+software_pages = {"projects/" + slug + "/" for slug in ("nhs-number", "clincalc", "digital-pews", "oct")}
 errors = []
+
+
+def check_software(url, text, graph):
+    sources = [item for item in graph if item["@type"] == "SoftwareSourceCode"]
+    path = url.removeprefix(base)
+    if path not in software_pages:
+        if sources:
+            errors.append(f"{url}: unexpected software metadata")
+        return
+
+    # Each implementation has its own Key facts table. Check each against
+    # its own rows, so swapping Java and JavaScript facts cannot pass.
+    tables = []
+    for table in re.findall(r"<table>(.*?)</table>", text, re.S):
+        rows = dict(re.findall(r"<td>([^<]+)</td>\s*<td>(.*?)</td>", table, re.S))
+        if "Lifecycle status" in rows:
+            tables.append(rows)
+    if not sources or len(sources) != len(tables):
+        errors.append(f"{url}: expected one software record per Key facts table")
+        return
+
+    headings = re.findall(r'<h3 id="[^"]+">([^<]+)', text)
+    for i, (source, rows) in enumerate(zip(sources, tables)):
+        repo = source.get("codeRepository", "")
+        if "Foundation Project" not in rows["Lifecycle status"]:
+            errors.append(f"{url}: software is not listed as a Foundation Project")
+        if not repo.startswith("https://github.com/ohtf/") or f'href="{repo}"' not in rows.get("Source", ""):
+            errors.append(f"{url}: repository mismatch for {repo}")
+        if source.get("mainEntityOfPage") != {"@id": url + "#webpage"}:
+            errors.append(f"{url}: wrong page for {repo}")
+        docs = source.get("subjectOf", {}).get("url", "")
+        if not docs.startswith("https://") or f'href="{docs}"' not in rows.get("Documentation", ""):
+            errors.append(f"{url}: documentation mismatch for {repo}")
+        language = next((v for k, v in rows.items() if k.endswith(" language")), "")
+        if path == "projects/nhs-number/" and i < len(headings):
+            language = headings[i]
+        if not language or source.get("programmingLanguage") != language.split(" and "):
+            errors.append(f"{url}: programming language mismatch for {repo}")
+        # The first sentence covers code. Content and documentation can
+        # carry separate licences; clincalc also names two LGPL ports.
+        code = rows.get("Licence", "").split(". ", 1)[0]
+        ids = re.findall(r"\b(?:MIT|Apache-2\.0|[AL]GPL-3\.0-or-later)\b", code)
+        if not ids or source.get("license") != [f"https://spdx.org/licenses/{key}.html" for key in ids]:
+            errors.append(f"{url}: code licence mismatch for {repo}")
+
 
 board = "about/advisers/"
 board_html = (site / board / "index.html").read_text()
@@ -112,6 +157,7 @@ for url in sorted(set(locs) & set(pages)):
     types = {item.get("@type") for item in graph}
     if types - allowed_types:
         errors.append(f"{url}: unexpected JSON-LD types {sorted(types - allowed_types)}")
+    check_software(url, text, graph)
     org = next((i for i in graph if i.get("@type") == "Organization"), {})
     legal = org.get("legalName", "")
     if not legal or legal not in html.unescape(text.split('class="md-copyright', 1)[-1]):

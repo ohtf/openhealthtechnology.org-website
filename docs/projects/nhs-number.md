@@ -1,5 +1,21 @@
 ---
 description: NHS Number libraries for Python, JavaScript and Java - validate, normalise and classify NHS and CHI numbers, with shared test vectors so every implementation gives the same answers.
+software:
+  - name: NHS Number for Python
+    repository: nhs-number-py
+    languages: [Python]
+    licences: [MIT]
+    documentation: https://ohtf.github.io/nhs-number-py/
+  - name: NHS Number for JavaScript and TypeScript
+    repository: nhs-number-js
+    languages: [JavaScript, TypeScript]
+    licences: [MIT]
+    documentation: https://github.com/ohtf/nhs-number-js#readme
+  - name: NHS Number for Java
+    repository: nhs-number-java
+    languages: [Java]
+    licences: [MIT]
+    documentation: https://github.com/ohtf/nhs-number-java#readme
 ---
 
 # NHS Number

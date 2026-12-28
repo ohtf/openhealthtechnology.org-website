@@ -1,5 +1,12 @@
 ---
 description: clincalc - open, community-auditable clinical calculators from a single Rust engine, each citing primary literature and tested against published vectors.
+software:
+  - name: clincalc
+    repository: clincalc
+    languages: [Rust]
+    licences: [AGPL-3.0-or-later, LGPL-3.0-or-later]
+    licence_note: Original code is AGPL-3.0-or-later. The QRISK3 and QFracture ports are LGPL-3.0-or-later.
+    documentation: https://ohtf.github.io/clincalc/
 ---
 
 # clincalc
@@ -41,6 +48,7 @@ Output from version 0.5.0 of the Python package, installed from PyPI, using an i
 | --- | --- |
 | Lifecycle status | Foundation Project, [Incubating](../governance/project-lifecycle.md) |
 | Current version | 0.5.0 |
+| Engine language | Rust |
 | Calculators | 144 registry entries: 130 available, 14 named but unavailable with the reason recorded |
 | Intended use | Software development, research, education and evaluation. Not a finished medical device, and not to be used on its own to make decisions about an individual patient's care. |
 | Licence | Code: AGPL-3.0-or-later, with QRISK3 and QFracture ports under LGPL-3.0-or-later. Clinical content: CC BY-SA 4.0. |
