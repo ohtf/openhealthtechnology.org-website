@@ -2,17 +2,19 @@
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
 #
-# Build the static site into site/, exactly as CI does, then write
-# site/content.json (s/content-inventory).
+# Build the static site, index the public board profiles and write content.json.
 
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 if [[ -x .venv/bin/zensical ]]; then
   ZENSICAL=.venv/bin/zensical
+  PY=.venv/bin/python3
 else
   ZENSICAL=zensical
+  PY=python3
 fi
 
 "$ZENSICAL" build --clean "$@"
+"$PY" -I s/index-advisers.py
 s/content-inventory

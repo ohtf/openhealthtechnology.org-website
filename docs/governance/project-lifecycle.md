@@ -6,6 +6,8 @@ description: The lifecycle stages an OHTF project moves through, from experiment
 
 Every OHTF project has an explicit lifecycle status, shown on the [projects page](../projects/index.md) and in the project's own README. The status tells users how much they can rely on a project today.
 
+For clinical use, check the project’s **Key facts** for its intended use, safety documentation and medical device position. [Why we publish so much](../transparency/why-we-publish.md) explains how to assess that evidence.
+
 | Status | Meaning | What you can expect |
 | --- | --- | --- |
 | **Experimental** | Owned by OHTF and at an early, exploratory stage, whether it started inside OHTF or elsewhere. Not yet proposed as a Foundation Project. | Ready for feedback, iteration, learning and research, not for production or clinical use. It may change completely or stop. |

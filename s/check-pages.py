@@ -74,6 +74,15 @@ def check_page(page: Page, url: str, screenshot: Path, axe: Axe) -> list[str]:
     return problems
 
 
+def check_search(page: Page) -> None:
+    """Exercise the search worker and follow a result, not just the index."""
+    page.keyboard.press("Control+k")
+    page.get_by_role("combobox", name="Search").fill("Joe McDonald")
+    page.locator('a[href*="about/advisers/"][href$="#joe-mcdonald"]').click()
+    page.wait_for_url("**/about/advisers/*#joe-mcdonald")
+    page.locator(":target .ohtf-adviser__name", has_text="Joe McDonald").wait_for()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("site", help="built site directory")
@@ -110,6 +119,8 @@ def main() -> int:
                     screenshot = SCREENSHOTS / f"{page_name}-{width_name}-{scheme}.png"
                     for problem in check_page(page, base + path, screenshot, axe):
                         found[(page_name, problem)].append(f"{width_name} {scheme}")
+                    if (page_name, width_name, scheme) == ("home", "desktop", "light"):
+                        check_search(page)
                     page.close()
                 context.close()
         browser.close()

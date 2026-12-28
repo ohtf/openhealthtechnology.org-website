@@ -2,8 +2,9 @@
 # SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
 #
-# Check search and agent discovery on the built site (roadmap R15 to R18):
+# Check search and agent discovery on the built site:
 #
+# - search includes each public board profile and links to its card;
 # - robots.txt advertises the sitemap;
 # - the sitemap lists every public page exactly once, each at its own
 #   canonical URL, with no 404 page, no membership preview and no
@@ -37,6 +38,19 @@ base = "https://openhealthtechnology.org/"
 allowed_types = {"Organization", "WebSite", "WebPage", "BreadcrumbList"}
 errors = []
 
+board = "about/advisers/"
+board_html = (site / board / "index.html").read_text()
+cards = re.findall(r'<li class="ohtf-adviser" id="([^"]+)">.*?'
+                   r'<h3 class="ohtf-adviser__name">([^<]+)</h3>', board_html, re.S)
+expected = sorted((board + "#" + anchor, html.unescape(name)) for anchor, name in cards)
+search = json.loads((site / "search.json").read_text())
+profiles = sorted((item["location"], html.unescape(item["title"]))
+                  for item in search["items"] if item["location"].startswith(board + "#"))
+if not expected or profiles != expected or len(cards) != board_html.count('class="ohtf-adviser__name"'):
+    errors.append("search.json: profile names and links must match every public Advisory Board card")
+if not any("Joe McDonald" in name for _, name in profiles):
+    errors.append("search.json: Joe McDonald does not lead to the Advisory Board")
+
 robots = (site / "robots.txt").read_text() if (site / "robots.txt").exists() else ""
 if f"Sitemap: {base}sitemap.xml" not in robots.splitlines():
     errors.append("robots.txt does not advertise the sitemap")
@@ -68,7 +82,6 @@ for url in sorted(set(locs) - set(pages)):
     errors.append(f"sitemap URL has no page: {url}")
 
 titles, descriptions = {}, {}
-footer_name = None
 for url in sorted(set(locs) & set(pages)):
     text = pages[url].read_text()
     canonical = re.search(r'<link rel="canonical" href="([^"]+)"', text)

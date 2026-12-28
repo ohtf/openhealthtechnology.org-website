@@ -11,7 +11,7 @@ OHTF works the other way round. For every Foundation Project you can read the so
 ## What we publish
 
 - **The source code**, in full, under an open licence, for every Foundation Project.
-- **Clinical safety documentation**, including hazard logs and safety cases, in the same repository as the code they describe.
+- **Clinical safety documentation**, including hazard logs and safety cases, in the same repository as the code they describe. See [how SAFETY.md organises this evidence](../projects/safety-md.md).
 - **Limitations and gaps.** If a project has no clinically approved release, no appointed Clinical Safety Officer or an unfinished regulatory assessment, its page says so plainly.
 - **How each project is run**: its maintainers, its [lifecycle status](../governance/project-lifecycle.md) and how decisions are made.
 - **How OHTF itself is run**: our [founding documents](incorporation.md), [governance](../governance/index.md) and the commitments that bind us.

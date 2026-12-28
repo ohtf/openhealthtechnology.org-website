@@ -9,7 +9,7 @@ Live site: <https://openhealthtechnology.org>
 
 ## Quick start
 
-Prerequisites: Python 3.10 or newer.
+Prerequisites: Python 3.11 or newer.
 
 ```sh
 python3 -m venv .venv

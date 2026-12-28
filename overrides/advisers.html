@@ -22,7 +22,8 @@
 {% macro people_grid(people) %}
   <ul class="ohtf-advisers">
     {% for person in people %}
-      <li class="ohtf-adviser">
+      {# The headshot slug gives search results a stable link to the card. #}
+      <li class="ohtf-adviser" id="{{ person.photo | split('/') | last | replace('.jpg', '') | e }}">
         <img
           class="ohtf-adviser__photo"
           src="{{ person.photo | url }}"

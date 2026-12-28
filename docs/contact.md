@@ -16,6 +16,8 @@ Partnerships, hosting and support, bringing a project to OHTF, press, or anythin
 
 ## News and updates
 
+For recent coverage of OHTF and its projects, see [In the press](about/press.md).
+
 To hear about OHTF and its projects, [join the mailing list](https://forum.openhealthtechnology.org/t/open-health-technology-foundation-cic-start-here-join-the-mailing-list/3094) on the Open Health Hub forum.
 
 ## About a specific project

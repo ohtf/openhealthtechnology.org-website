@@ -36,7 +36,7 @@ Clear stewardship
 :   Every project has named maintainers, a contribution path, a security contact and an explicit [lifecycle status](../governance/project-lifecycle.md).
 
 Clinical safety is part of engineering
-:   Safety evidence lives close to the code, in the same repository, issues and releases.
+:   Safety evidence lives close to the code, in the same repository, issues and releases. [SAFETY.md](../projects/safety-md.md) shows how to record it.
 
 Reproducible operations
 :   Infrastructure is described in version-controlled code, with a realistic self-hosting path where appropriate. Nothing depends on knowledge held by one person or one vendor's console.
@@ -59,3 +59,5 @@ OHTF grew out of practical experience. The `nhs-number` library was previously m
 [Awesome Missing NHS Things: the list of gaps where several OHTF projects started](awesome-missing-nhs-things.md)
 
 [Our logo: why we chose the Chamberlen forceps](chamberlen-forceps.md)
+
+[In the press: coverage of OHTF and its projects](press.md)

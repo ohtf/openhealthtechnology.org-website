@@ -12,8 +12,8 @@ Last house-style audit: 2026-12-24
 
 Work the nightly agent may pick up, in priority order. Anyone may add items here; keep each one small enough to finish, validate and review in one pull request.
 
-- [ ] **R20 - Search for advisers by name.** Index the public profiles rendered by the Advisory Board template. Add a regression check that searching for “Joe McDonald” finds the board page. Check all published names against `search.json` without indexing private metadata.
-- [ ] **R21 - Contextual links.** Link to In the press from About and Contact. Check for other pages reachable only through navigation. Add links between project, governance, safety and transparency pages where they answer a reader’s next question.
+- [x] **R20 - Search for advisers by name.** The build indexes public card text. CI compares names and anchors with the rendered board, and `s/check-pages home` follows the result for “Joe McDonald”.
+- [x] **R21 - Contextual links.** About and Contact link to In the press. The project lifecycle, transparency and About pages link to safety guidance. Every public page apart from the home page has an incoming link from another article.
 - [ ] **R22 - Software metadata.** Add [SoftwareSourceCode](https://schema.org/SoftwareSourceCode) JSON-LD to Foundation Project pages where applicable. Use only verified public facts about the repository, licence, languages and documentation. Extend `s/check-seo` to check these against the page and exclude candidate and experimental projects from this change.
 - [ ] **R23 - Performance and accessibility audit.** Check public pages for horizontal overflow at 320 and 390 px, layout shifts, image loading and accessible link names. Run axe in both colour schemes, inspect representative phone, tablet and desktop layouts, and record reproducible findings with URLs and measurements.
 
@@ -37,6 +37,6 @@ Items that need a decision, information from the planning material, or approval 
 
 ## House-Style Audit
 
-Audit date: 2026-12-24. No open findings. Re-audited against `ci.md`, `docs.md`, `scripts.md`, `licensing.md` and `security.md`: action pins, Dependabot cooldowns and groups, least-privilege workflow permissions and the Zensical set-up all comply. One finding was fixed during review: HS-4, add `s/README.md` listing the scripts, which `scripts.md` asks for once a repository has more than three.
+The 24 December audit found no new issues with action pins, Dependabot settings, workflow permissions or the Zensical configuration. The earlier scripts inventory finding (HS-4) was resolved on 12 December in `s/README.md`.
 
 Deliberate exceptions: linters are Python tools pinned in `requirements-dev.txt` and installed with pip (pymarkdown for Markdown linting instead of the npm markdownlint, and zizmor installed by pip instead of `taiki-e/install-action`), so the repository has one package ecosystem and the nightly agent never fetches unpinned tools (decided 2026-12-07); no `s/test` or `s/install` (a content site has no test suite or installable binary; `s/build --strict` and `s/check-docs-nav` are the checks); the CI badge and Quick start in the README already follow `repo-presentation.md`.
