@@ -9,6 +9,8 @@
 #
 # Usage: s/check-pages [PAGE ...]   (home, project, advisers, transparency;
 #                                    all four if none are named)
+#        s/check-pages --audit [PAGE ...]   (all public pages at 320 and
+#                                           390 px, or just those named)
 #
 # One-time setup, from the repo root:
 #   ./.venv/bin/pip install -r requirements-dev.txt

@@ -85,6 +85,12 @@
   font-size: 0.75rem;
 }
 
+/* The theme's narrower Consolas fallback can reflow a paragraph when
+   Atkinson Mono loads. Use the browser's monospace for inline code. */
+.md-typeset :not(pre) > code {
+  font-family: var(--md-code-font), monospace;
+}
+
 .md-typeset .md-button {
   font-size: 0.8rem;
 }
@@ -621,7 +627,7 @@
   .md-typeset .ohtf-stack td + td[data-label]::before {
     content: attr(data-label);
     display: block;
-    color: var(--md-default-fg-color--light);
+    color: var(--md-default-fg-color);
     font-size: 0.65rem;
     font-weight: 700;
   }
@@ -1002,7 +1008,7 @@
 
 /* Two-column fact tables (Key facts, company details) are written with an
    empty Markdown header row; hide it rather than show a blank band. */
-.md-typeset table:not([class]) thead tr:has(th:empty) {
+.md-typeset table:not([class]) thead tr:has(th:first-child:empty + th:last-child:empty) {
   display: none;
 }
 

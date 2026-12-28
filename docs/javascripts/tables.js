@@ -1,16 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
 // SPDX-License-Identifier: CC-BY-SA-4.0
 //
-// Tables inside .ohtf-stack become one block per row on phones
-// (extra.css). Copy each column heading onto its cells as data-label, so
-// the stacked layout can show what each value is. Without JavaScript the
-// rows still stack, just without the labels.
+// Stack wide comparisons and two-column fact tables on small screens.
+// Apply the layout only after we can copy the column headings. Without
+// JavaScript the comparison keeps its headings in the original table.
 
 document$.subscribe(() => {
-  for (const table of document.querySelectorAll(".ohtf-stack table")) {
+  for (const table of document.querySelectorAll("article table")) {
     const labels = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
-    // A project name followed by a single description needs no repeated label.
-    if (labels.length === 2) continue;
+    const facts = labels.length === 2 && labels.every((label) => !label);
+    if (!facts && labels.length < 3) continue;
+
+    table.closest(".md-typeset__table")?.classList.add("ohtf-stack");
+    // The first cell of a fact row already labels the second.
+    if (facts) continue;
     for (const row of table.querySelectorAll("tbody tr")) {
       [...row.children].forEach((cell, i) => {
         if (labels[i]) {

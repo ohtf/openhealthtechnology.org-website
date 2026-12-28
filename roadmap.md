@@ -4,7 +4,7 @@ Engineering and content work on the openhealthtechnology.org website. The schedu
 
 Legend: [x] done, [~] in progress, [ ] not started. Item codes (`R12`, and `HS-1` for house-style audit findings) are stable: never renumber or reuse them. Completed items are removed once done; search the Git history for an item's code to find the work.
 
-Codes already used: R1 to R23 and HS-1 to HS-4. The next new items are R24 and HS-5. Update this line whenever you add an item.
+Codes already used: R1 to R24 and HS-1 to HS-4. The next new items are R25 and HS-5. Update this line whenever you add an item.
 
 Last house-style audit: 2026-12-24
 
@@ -12,10 +12,12 @@ Last house-style audit: 2026-12-24
 
 Work the nightly agent may pick up, in priority order. Anyone may add items here; keep each one small enough to finish, validate and review in one pull request.
 
+- [ ] **R24 - Smaller Advisory Board portraits.** Offer a 400 px image for the board cards alongside the existing high-resolution files. Keep the home page thumbnails. Check sharpness at different pixel densities and compare the initial image bytes with the [R23 audit](spec/mobile-audit-2026-12-28.md).
+
 - [x] **R20 - Search for advisers by name.** The build indexes public card text. CI compares names and anchors with the rendered board, and `s/check-pages home` follows the result for “Joe McDonald”.
 - [x] **R21 - Contextual links.** About and Contact link to In the press. The project lifecycle, transparency and About pages link to safety guidance. Every public page apart from the home page has an incoming link from another article.
 - [x] **R22 - Software metadata.** [SoftwareSourceCode](https://schema.org/SoftwareSourceCode) describes six repositories: the three NHS Number implementations, clincalc, Digital PEWS and oct tooling. `s/check-seo` checks the public Key facts and excludes all other pages.
-- [ ] **R23 - Performance and accessibility audit.** Check public pages for horizontal overflow at 320 and 390 px, layout shifts, image loading and accessible link names. Run axe in both colour schemes, inspect representative phone, tablet and desktop layouts, and record reproducible findings with URLs and measurements.
+- [x] **R23 - Performance and accessibility audit.** [Results and reproduction steps](spec/mobile-audit-2026-12-28.md). Fixed tables that required horizontal scrolling and a font swap that moved inline code. `s/check-pages --audit` covers all public pages.
 
 - [x] **R15 - Search discovery.** Done 2026-12-21: `robots.txt` advertises the sitemap and keeps the existing allow-all policy; the home page title no longer repeats the site name; the sitemap already listed only the 35 public pages, without dates; `s/check-seo` checks all of this in CI. Original item: Check canonical URLs, distinct titles and summaries on the built site. Advertise the sitemap in `robots.txt`. Check the sitemap contains only public canonical pages and omit modification dates without reliable evidence. Preserve existing crawler policy.
 - [x] **R16 - Structured data.** Done 2026-12-21: `overrides/main.html` emits Organization (from `extra.organization` in `mkdocs.yml`, legal name as in the footer), WebSite, WebPage and BreadcrumbList JSON-LD. It describes no projects at all, so markup cannot give one a status; `s/check-seo` fails on any other type and on a legal name that differs from the footer. Software markup for Foundation Projects can follow if wanted, from each project's Key facts. Original item: Add JSON-LD for the Foundation, website and breadcrumbs. Use one stable `Organization` identifier and the registered legal name from the footer. Describe software only from published project facts. Test that candidate and experimental projects never acquire Foundation Project status through markup.

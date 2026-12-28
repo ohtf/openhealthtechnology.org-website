@@ -29,7 +29,8 @@ python3 -m venv .venv
 | `s/markdownlint` | Markdown lint only, configured in `.pymarkdown.json`. `s/lint` calls it. |
 | `s/check-markdown-extensions` | Check that the Markdown extensions copied into `mkdocs.yml` still match the installed Zensical's defaults, apart from `anchor_linenums: false`. |
 | `s/check-seo` | Check the public sitemap, titles, descriptions, canonical URLs, board search results, Markdown copies, `llms.txt` and `content.json`. Check JSON-LD against the legal footer and the Key facts for each Foundation Project implementation. Reject software records on other pages. |
-| `s/check-pages` | Render key pages at phone, tablet and desktop widths in light and dark, and fail on overflow, console errors or serious accessibility problems. `s/check-pages home` checks one page. Needs `./.venv/bin/playwright install chromium` once; not in CI. `check-pages.py` is its helper, not a command. |
+| `s/check-pages` | Render key pages at phone, tablet and desktop widths in light and dark. Fail on page or table overflow, image or console errors and serious accessibility problems. `s/check-pages home` also follows a board search result. Needs `./.venv/bin/playwright install chromium` once; not in CI. |
+| `s/check-pages --audit` | Check every public page at 320 and 390 px in both schemes. Save initial layout shifts, image loading, accessible link names and axe results to `.playwright-mcp/audit.json`. Add a page name such as `advisers` for a focused run. |
 | `s/check-links` | Request every external link and report those that fail twice. Needs the network, so it runs nightly rather than in CI. |
 
 ## Assets

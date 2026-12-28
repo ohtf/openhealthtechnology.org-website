@@ -36,7 +36,7 @@ The Apache Software Foundation's [lazy consensus](https://community.apache.org/c
 
 ## Do-ocracy and meritocracy compared
 
-| | Meritocracy (as commonly practised) | Do-ocracy (as OHTF practises it) |
+| Question | Meritocracy (as commonly practised) | Do-ocracy (as OHTF practises it) |
 | --- | --- | --- |
 | Where authority comes from | Accumulated reputation and status | Doing the specific piece of work in front of you |
 | How long it lasts | Indefinitely, once earned | While you are doing the work, scoped to that work |
