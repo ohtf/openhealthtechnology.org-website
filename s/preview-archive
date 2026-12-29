@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Open Health Technology Foundation contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Preview the site with the health informatics archive page and its printable
+# leaflet switched on. Both are behind a feature flag: mkdocs.yml excludes
+# them and leaves the menu entry commented out, so the deployed site never
+# contains them. This writes .archive.yml (gitignored), a copy of mkdocs.yml
+# with the menu entry uncommented and the exclusions removed, and runs
+# Zensical on it.
+#
+# Usage:
+#   s/preview-archive              serve with hot reload, via s/docs
+#   s/preview-archive build        strict build into site/, via s/build
+#
+# Extra arguments are passed on to s/docs or s/build. A preview build
+# overwrites site/; run s/build afterwards for the normal site.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+menu_entry='      # - Health informatics archive: services/archive.md'
+exclusion='  services/archive.md'
+if ! grep -qF "$menu_entry" mkdocs.yml || ! grep -qxF "$exclusion" mkdocs.yml; then
+  echo >&2 "mkdocs.yml has no hidden archive page to preview: either it has"
+  echo >&2 "launched (so use s/docs) or its flag lines have changed."
+  exit 1
+fi
+
+sed -e "s|^${menu_entry}  #.*\$|      - Health informatics archive: services/archive.md|" \
+  -e '/^  services\/archive\.md$/d' \
+  -e '/^  assets\/downloads\/ohtf-health-informatics-archive\.pdf$/d' \
+  mkdocs.yml > .archive.yml
+
+if [[ ${1:-} == build ]]; then
+  shift
+  exec s/build --strict -f .archive.yml "$@"
+fi
+exec s/docs -f .archive.yml "$@"

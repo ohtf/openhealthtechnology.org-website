@@ -17,6 +17,7 @@ python3 -m venv .venv
 | `s/build` | Build the site into `site/`, exactly as CI does, including the Markdown copies, `llms.txt` and `content.json`. `index-advisers.py` adds the public board cards to `search.json` after Zensical indexes the Markdown. To try that search locally, serve the build with `python3 -m http.server --bind 127.0.0.1 -d site`. Use `s/build --strict` before committing. |
 | `s/content-inventory` | Write `site/content.json`, the machine-readable list of public pages (R18). `s/build` runs it; you rarely need to. `llmstxt-preprocess.py` is a helper for the build, not a command: it adds each page's address and licence, and the home and Advisory Board template content, to the Markdown copies (R17). |
 | `s/preview-membership` | Serve the site with the membership page and its menu entry switched on, which the deployed site leaves out until launch (R12). `s/preview-membership build` builds it instead. |
+| `s/preview-archive` | Serve the site with the health informatics archive page, its menu entry and its printable leaflet switched on, which the deployed site leaves out until launch. `s/preview-archive build` builds it instead. |
 
 ## Checks
 

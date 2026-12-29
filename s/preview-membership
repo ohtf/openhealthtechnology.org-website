@@ -27,7 +27,7 @@ if ! grep -qF "$menu_entry" mkdocs.yml || ! grep -qxF "$exclusion" mkdocs.yml; t
 fi
 
 sed -e "s|^${menu_entry}  #.*\$|  - Membership: membership.md|" \
-  -e '/^exclude_docs: |$/,/^  membership\.md$/d' \
+  -e '/^  membership\.md$/d' \
   mkdocs.yml > .membership.yml
 
 if [[ ${1:-} == build ]]; then

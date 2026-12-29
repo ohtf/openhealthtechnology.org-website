@@ -37,3 +37,5 @@ __pycache__/
 
 # Temporary config written by s/preview-membership (R12 feature flag).
 /.membership.yml
+# Temporary config written by s/preview-archive (archive feature flag).
+/.archive.yml

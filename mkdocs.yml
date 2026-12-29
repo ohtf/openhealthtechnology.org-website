@@ -141,8 +141,13 @@ markdown_extensions:
 # above) stay out of the deployed site until launch. s/preview-membership
 # serves or builds the site with both switched on. To launch, uncomment the
 # Membership menu entry and delete this exclude_docs setting.
+# The health informatics archive page and its leaflet are behind the same
+# kind of flag until OHTF launches the offer; s/preview-archive switches
+# them on. To launch, uncomment its menu entry and delete its two lines here.
 exclude_docs: |
   membership.md
+  services/archive.md
+  assets/downloads/ohtf-health-informatics-archive.pdf
 
 plugins:
   - search
@@ -205,6 +210,7 @@ nav:
       - services/index.md
       - A different way: services/a-different-way.md
       - Development: services/development.md
+      # - Health informatics archive: services/archive.md  # hidden until launch; see exclude_docs
   # - Membership: membership.md  # R12: hidden until launch; see exclude_docs
   - Governance:
       - governance/index.md
