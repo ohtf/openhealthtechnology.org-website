@@ -4,7 +4,9 @@ description: About the Open Health Technology Foundation - what it is, what it i
 
 # About OHTF
 
-The Open Health Technology Foundation (OHTF) is a UK-based, internationally minded steward for open-source health technology.
+The Open Health Technology Foundation (OHTF) looks after open-source health technology for people around the world.
+
+We're proud to be based in Yorkshire. The region has a long history of innovation in health technology and is home to pioneering companies that have helped change how GPs keep and share patient records.
 
 Health care depends on open-source software: libraries that validate NHS Numbers, SNOMED CT tooling, clinical calculators, immunisation schedules, health record systems and clinical safety documentation. Too often these are rewritten from scratch in every product, or live in one person's GitHub account until that person changes job. OHTF gives them a durable, neutral home that can hold assets, support maintainers, publish code openly and offer paid services, without turning shared infrastructure into a proprietary product.
 
