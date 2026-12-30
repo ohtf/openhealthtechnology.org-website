@@ -80,19 +80,36 @@ Not sure whether something matters? Ask us. We would rather look at a box that t
 
 We don't take patient records. If a collection includes them, such as case notes, printouts with patient details or backups of a practice system, we stop, tell you, and make sure they go back to the NHS organisation responsible for them.
 
-## Leaving your papers to OHTF
+## What it takes to preserve a collection
+
+Preserving a collection properly is skilled and careful work. For a typical collection, a few boxes of papers and a hard drive, it usually takes two to four weeks:
+
+- preparing and scanning every page, and rescuing files from old disks and formats
+- reading every page for names and other identifying details, with software to help and a person to check
+- deciding what has public value, and asking permission where someone else owns the copyright
+- cataloguing and publishing the collection, and depositing copies with independent archives
+
+We don't charge for this. Instead, we ask everyone who is able to make a gift that reflects the work involved. Many people choose to cover the cost of preserving their own collection, and some give more, so that we can also take in the collections of people who can't. Once we have seen a collection, we will tell you how much work it involves.
+
+We never turn away a collection of real value because its owner can't give.
+
+## Leaving your papers, and a gift, in your will
 
 You can leave your papers, and the copyright in them, to OHTF in your will. Use our registered name and company number, which stay valid even if our name changes:
 
-!!! note "Example wording for a will"
+!!! note "Example wording: your papers"
 
     I give to Open Health Technology CIC (company number 17544421) all my papers, files, recordings and computer media relating to health informatics, together with all copyright and related rights in them, for preservation and publication.
 
-Ask your solicitor to adapt this for your will; we can't give legal or tax advice. It helps to tell us and your family in advance, and to leave a note of where the papers are kept. If you would like to, you can also include a gift of money towards looking after the archive.
+If you would also like to leave money so that the work can be done and the archive kept going, you might add a set sum, or a share of what remains of your estate after your other gifts:
 
-## Donations
+!!! note "Example wording: a gift of money"
 
-Looking after an archive costs money, mostly the hours spent sorting, checking and cataloguing. If you can, please give a donation with a collection. We suggest £250 for a typical collection of a few boxes or a hard drive, but any amount helps, and we never turn a collection away because there is no donation.
+    I give the sum of £\_\_\_\_\_\_\_\_ to Open Health Technology CIC (company number 17544421) for its health informatics archive.
+
+    I give \_\_\_\_\_\_ per cent of the residue of my estate to Open Health Technology CIC (company number 17544421) for its health informatics archive.
+
+Ask your solicitor to adapt this wording for your will; we can't give legal or tax advice. Because OHTF is not a charity, a gift in a will does not reduce inheritance tax, so your solicitor may also suggest giving during your lifetime. It helps to tell us and your family in advance, and to leave a note of where the papers are kept.
 
 ## Talk to us
 
