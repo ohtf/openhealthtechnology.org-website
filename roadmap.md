@@ -4,7 +4,7 @@ Engineering and content work on the openhealthtechnology.org website. The schedu
 
 Legend: [x] done, [~] in progress, [ ] not started. Item codes (`R12`, and `HS-1` for house-style audit findings) are stable: never renumber or reuse them. Completed items are removed once done; search the Git history for an item's code to find the work.
 
-Codes already used: R1 to R24 and HS-1 to HS-4. The next new items are R25 and HS-5. Update this line whenever you add an item.
+Codes already used: R1 to R25 and HS-1 to HS-4. The next new items are R26 and HS-5. Update this line whenever you add an item.
 
 Last house-style audit: 2026-12-24
 
@@ -14,6 +14,7 @@ Work the nightly agent may pick up, in priority order. Anyone may add items here
 
 - [ ] **R24 - Smaller Advisory Board portraits.** Offer a 400 px image for the board cards alongside the existing high-resolution files. Keep the home page thumbnails. Check sharpness at different pixel densities and compare the initial image bytes with the [R23 audit](spec/mobile-audit-2026-12-28.md).
 
+- [x] **R25 - Link checker false positive.** Done 2026-12-31: `s/check-links` reported `https://github.com/ohtf/` as broken, but it is only the prefix in `overrides/main.html` that the template extends with a repository name. The script now skips that exact prefix.
 - [x] **R20 - Search for advisers by name.** The build indexes public card text. CI compares names and anchors with the rendered board, and `s/check-pages home` follows the result for “Joe McDonald”.
 - [x] **R21 - Contextual links.** About and Contact link to In the press. The project lifecycle, transparency and About pages link to safety guidance. Every public page apart from the home page has an incoming link from another article.
 - [x] **R22 - Software metadata.** [SoftwareSourceCode](https://schema.org/SoftwareSourceCode) describes six repositories: the three NHS Number implementations, clincalc, Digital PEWS and oct tooling. `s/check-seo` checks the public Key facts and excludes all other pages.

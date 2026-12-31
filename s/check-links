@@ -14,11 +14,14 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 # W3C namespace URIs (xmlns in SVGs) are identifiers, not links, and URLs
-# built in JavaScript or templates (${...}, {{ ... }}) are not complete.
+# built in JavaScript or templates (${...}, {{ ... }}) are not complete. The
+# bare https://github.com/ohtf/ in overrides/main.html is a prefix that the
+# template extends with a repository name.
 urls=$(grep -rIhoE "https?://[^] )>\"'<\`]+" docs overrides mkdocs.yml \
   | sed -E 's/[.,;:]+$//' \
   | grep -vE '^https?://www\.w3\.org/(XML/)?[0-9]{4}/' \
   | grep -vE '\$\{|\{\{' \
+  | grep -vxE 'https://github\.com/ohtf/' \
   | sort -u || true)
 
 if [[ -z $urls ]]; then
